@@ -402,7 +402,7 @@ export default function TrabalhadoresScreen() {
                 variant="label"
                 color={colors.textSecondary}
                 style={{ marginBottom: spacing.xs, marginLeft: spacing.xs }}>
-                CONVITES À ESPERA ({convitesPorUsar.length})
+                {t('trab.convitesAEspera', { n: convitesPorUsar.length })}
               </Text>
               <Card padded={false}>
                 <View style={{ paddingHorizontal: spacing.md }}>
@@ -411,7 +411,7 @@ export default function TrabalhadoresScreen() {
                       key={c.codigo}
                       onPress={() => router.push(`/exploracao/equipa/${c.exploracaoId}`)}
                       accessibilityRole="button"
-                      accessibilityLabel={`Convite ${c.codigo}`}
+                      accessibilityLabel={t('trab.convite', { codigo: c.codigo })}
                       style={({ pressed }) => [
                         {
                           flexDirection: 'row',
@@ -500,7 +500,7 @@ export default function TrabalhadoresScreen() {
 
           {aCarregarAcesso ? (
             <Text variant="caption" color={colors.textMuted} style={{ textAlign: 'center' }}>
-              A confirmar os seus acessos…
+              {t('trab.aConfirmar')}
             </Text>
           ) : null}
         </View>

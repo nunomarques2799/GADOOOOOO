@@ -475,10 +475,10 @@ export default function FinancasScreen() {
                                   animal comprado antes de haver registos só
                                   tem a venda, e é isso que se deve ler. */}
                               {l.custos > 0
-                                ? `Custou ${formatEuro(l.custos, 0)}${
-                                    l.receita > 0 ? ` · rendeu ${formatEuro(l.receita, 0)}` : ''
+                                ? `${t('fin.custou', { valor: formatEuro(l.custos, 0) })}${
+                                    l.receita > 0 ? t('fin.rendeu', { valor: formatEuro(l.receita, 0) }) : ''
                                   }`
-                                : `Rendeu ${formatEuro(l.receita, 0)}`}
+                                : t('fin.rendeuSo', { valor: formatEuro(l.receita, 0) })}
                             </Text>
                           </View>
                           {l.receita > 0 ? (
@@ -616,7 +616,7 @@ export default function FinancasScreen() {
 function TituloFinancas({ legenda }: { legenda: string }) {
   return (
     <View style={{ marginTop: spacing.md, marginBottom: spacing.md }}>
-      <Text variant="display">Finanças</Text>
+      <Text variant="display">{t('fin.titulo')}</Text>
       <Text variant="body" color={colors.textSecondary}>
         {legenda}
       </Text>
@@ -755,10 +755,11 @@ function GraficoMeses({ meses }: { meses: BarraMes[] }) {
               accessibilityRole="button"
               // Lido em voz alta com os números: um gráfico é invisível para
               // quem usa leitor de ecrã, e este é o único sítio onde eles estão.
-              accessibilityLabel={`${nomeMes(m.chave)}: receitas ${formatEuro(
-                m.receitas,
-                0,
-              )}, despesas ${formatEuro(m.despesas, 0)}`}
+              accessibilityLabel={t('fin.mesFalado', {
+                mes: nomeMes(m.chave),
+                receitas: formatEuro(m.receitas, 0),
+                despesas: formatEuro(m.despesas, 0),
+              })}
               accessibilityState={{ selected: emFoco }}
               style={({ pressed }) => [
                 {
@@ -992,7 +993,7 @@ function MovimentoRow({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${lancamento.descricao || nome}, ${rotuloMovimento(lancamento)}. Abrir para corrigir.`}
+      accessibilityLabel={t('fin.abrirCorrigir', { nome: lancamento.descricao || nome, tipo: rotuloMovimento(lancamento) })}
       style={({ pressed }) => [pressed && { opacity: 0.6 }]}>
       {conteudo}
     </Pressable>

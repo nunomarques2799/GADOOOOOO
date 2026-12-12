@@ -49,7 +49,7 @@ export function FolhaMoverAnimais({
   function pedirParaMover(destino: Terreno) {
     confirmar(
       t('mover.titulo'),
-      `${total} ${total === 1 ? 'animal passa' : 'animais passam'} de ${origem.nome} para ${destino.nome}.`,
+      t('mover.confirmar', { n: total, origem: origem.nome, destino: destino.nome }),
       () => void mover(destino),
       { rotuloConfirmar: t('aspeto.mudar') },
     );
@@ -85,13 +85,13 @@ export function FolhaMoverAnimais({
 
     if (movidos > 0 && falhados.length === 0) {
       toast.sucesso(
-        `${movidos} ${movidos === 1 ? 'animal mudado' : 'animais mudados'}`,
+        t('mover.mudados', { n: movidos }),
         `${origem.nome} → ${destino.nome}`,
       );
     } else if (movidos > 0) {
       toast.erro(
-        `Mudaram ${movidos} de ${total}`,
-        `Ficaram por mudar: ${falhados.slice(0, 3).join(', ')}${falhados.length > 3 ? '…' : ''}`,
+        t('mover.mudaramParte', { movidos, total }),
+        t('mover.ficaramPorMudar', { nomes: `${falhados.slice(0, 3).join(', ')}${falhados.length > 3 ? '…' : ''}` }),
       );
     }
   }
@@ -127,8 +127,8 @@ export function FolhaMoverAnimais({
 
       <Text variant="secondary" color={colors.textSecondary} style={{ marginBottom: spacing.sm }}>
         {aMover
-          ? `A mudar ${total} ${total === 1 ? 'animal' : 'animais'}…`
-          : `${total} ${total === 1 ? 'animal sai' : 'animais saem'} de ${origem.nome}.`}
+          ? t('mover.aMudar', { n: total })
+          : t('mover.saem', { n: total, origem: origem.nome })}
       </Text>
 
       <ScrollView showsVerticalScrollIndicator={false}>

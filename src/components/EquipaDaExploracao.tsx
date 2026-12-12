@@ -61,7 +61,7 @@ export function EquipaDaExploracao({
     return (
       <Card style={{ marginBottom: spacing.sm }}>
         <Text variant="secondary" color={colors.textSecondary}>
-          A carregar a equipa…
+          {t('equipaCartao.aCarregar')}
         </Text>
       </Card>
     );
@@ -91,8 +91,9 @@ export function EquipaDaExploracao({
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
           <Icon name="account-off-outline" size="md" color={colors.textMuted} />
           <Text variant="secondary" color={colors.textSecondary} style={{ flex: 1 }}>
-            Sem trabalhadores nem veterinários
-            {nomeExploracao ? ` em ${nomeExploracao}` : ''}. Só o dono.
+            {nomeExploracao
+              ? t('equipaCartao.soODonoEm', { nome: nomeExploracao })
+              : t('equipaCartao.soODono')}
           </Text>
         </View>
       </Card>
@@ -157,7 +158,7 @@ function LinhaMembro({ membro, ultimo }: { membro: MembroDaExploracao; ultimo: b
             <>
               <Icon name="tune-variant" size="xs" color={colors.warning} />
               <Text variant="caption" color={colors.warning}>
-                permissões ajustadas
+                {t('equipaCartao.permissoesAjustadas')}
               </Text>
             </>
           ) : null}

@@ -8,6 +8,7 @@
  */
 
 import type { IconName } from '@/components/ui';
+import { t } from '@/i18n';
 
 import type { DiaMeteo, Meteorologia } from './types';
 
@@ -16,37 +17,37 @@ type GrupoTempo = 'limpo' | 'nuvens' | 'nevoeiro' | 'chuva' | 'neve' | 'trovoada
 
 /** Descrição PT-PT + grupo para cada código WMO (weather_code). */
 const CODIGOS_WMO: Record<number, { condicao: string; grupo: GrupoTempo }> = {
-  0: { condicao: 'Céu limpo', grupo: 'limpo' },
-  1: { condicao: 'Pouco nublado', grupo: 'limpo' },
-  2: { condicao: 'Parcialmente nublado', grupo: 'nuvens' },
-  3: { condicao: 'Encoberto', grupo: 'nuvens' },
-  45: { condicao: 'Nevoeiro', grupo: 'nevoeiro' },
-  48: { condicao: 'Nevoeiro com geada', grupo: 'nevoeiro' },
-  51: { condicao: 'Chuvisco fraco', grupo: 'chuva' },
-  53: { condicao: 'Chuvisco', grupo: 'chuva' },
-  55: { condicao: 'Chuvisco forte', grupo: 'chuva' },
-  56: { condicao: 'Chuvisco gelado', grupo: 'chuva' },
-  57: { condicao: 'Chuvisco gelado forte', grupo: 'chuva' },
-  61: { condicao: 'Chuva fraca', grupo: 'chuva' },
-  63: { condicao: 'Chuva', grupo: 'chuva' },
-  65: { condicao: 'Chuva forte', grupo: 'chuva' },
-  66: { condicao: 'Chuva gelada', grupo: 'chuva' },
-  67: { condicao: 'Chuva gelada forte', grupo: 'chuva' },
-  71: { condicao: 'Neve fraca', grupo: 'neve' },
-  73: { condicao: 'Neve', grupo: 'neve' },
-  75: { condicao: 'Neve forte', grupo: 'neve' },
-  77: { condicao: 'Grãos de neve', grupo: 'neve' },
-  80: { condicao: 'Aguaceiros fracos', grupo: 'chuva' },
-  81: { condicao: 'Aguaceiros', grupo: 'chuva' },
-  82: { condicao: 'Aguaceiros fortes', grupo: 'chuva' },
-  85: { condicao: 'Aguaceiros de neve', grupo: 'neve' },
-  86: { condicao: 'Aguaceiros de neve fortes', grupo: 'neve' },
-  95: { condicao: 'Trovoada', grupo: 'trovoada' },
-  96: { condicao: 'Trovoada com granizo', grupo: 'trovoada' },
-  99: { condicao: 'Trovoada com granizo forte', grupo: 'trovoada' },
+  0: { get condicao() { return t('meteo.wmo0'); }, grupo: 'limpo' },
+  1: { get condicao() { return t('meteo.wmo1'); }, grupo: 'limpo' },
+  2: { get condicao() { return t('meteo.wmo2'); }, grupo: 'nuvens' },
+  3: { get condicao() { return t('meteo.wmo3'); }, grupo: 'nuvens' },
+  45: { get condicao() { return t('meteo.wmo45'); }, grupo: 'nevoeiro' },
+  48: { get condicao() { return t('meteo.wmo48'); }, grupo: 'nevoeiro' },
+  51: { get condicao() { return t('meteo.wmo51'); }, grupo: 'chuva' },
+  53: { get condicao() { return t('meteo.wmo53'); }, grupo: 'chuva' },
+  55: { get condicao() { return t('meteo.wmo55'); }, grupo: 'chuva' },
+  56: { get condicao() { return t('meteo.wmo56'); }, grupo: 'chuva' },
+  57: { get condicao() { return t('meteo.wmo57'); }, grupo: 'chuva' },
+  61: { get condicao() { return t('meteo.wmo61'); }, grupo: 'chuva' },
+  63: { get condicao() { return t('meteo.wmo63'); }, grupo: 'chuva' },
+  65: { get condicao() { return t('meteo.wmo65'); }, grupo: 'chuva' },
+  66: { get condicao() { return t('meteo.wmo66'); }, grupo: 'chuva' },
+  67: { get condicao() { return t('meteo.wmo67'); }, grupo: 'chuva' },
+  71: { get condicao() { return t('meteo.wmo71'); }, grupo: 'neve' },
+  73: { get condicao() { return t('meteo.wmo73'); }, grupo: 'neve' },
+  75: { get condicao() { return t('meteo.wmo75'); }, grupo: 'neve' },
+  77: { get condicao() { return t('meteo.wmo77'); }, grupo: 'neve' },
+  80: { get condicao() { return t('meteo.wmo80'); }, grupo: 'chuva' },
+  81: { get condicao() { return t('meteo.wmo81'); }, grupo: 'chuva' },
+  82: { get condicao() { return t('meteo.wmo82'); }, grupo: 'chuva' },
+  85: { get condicao() { return t('meteo.wmo85'); }, grupo: 'neve' },
+  86: { get condicao() { return t('meteo.wmo86'); }, grupo: 'neve' },
+  95: { get condicao() { return t('meteo.wmo95'); }, grupo: 'trovoada' },
+  96: { get condicao() { return t('meteo.wmo96'); }, grupo: 'trovoada' },
+  99: { get condicao() { return t('meteo.wmo99'); }, grupo: 'trovoada' },
 };
 
-const DESCONHECIDO = { condicao: 'Tempo variável', grupo: 'nuvens' as const };
+const DESCONHECIDO = { get condicao() { return t('meteo.wmoDesconhecido'); }, grupo: 'nuvens' as const };
 
 /** Ícone MaterialCommunityIcons para o código WMO (varia dia/noite). */
 function iconePara(code: number, dia: boolean): IconName {
@@ -76,15 +77,15 @@ function conselhoPecuario(o: {
   vento: number;
   precipitacao: number;
 }): string {
-  if (o.grupo === 'trovoada') return 'Trovoada prevista: recolha os animais e evite zonas abertas.';
-  if (o.grupo === 'neve') return 'Neve: proteja os animais e garanta água que não congele.';
-  if (o.minima <= 2) return 'Noite fria: vigie os recém-nascidos e os animais mais fracos.';
-  if (o.grupo === 'chuva' || o.precipitacao >= 1) return 'Chuva prevista: verifique abrigos e zonas de lama.';
-  if (o.maxima >= 32) return 'Calor forte: reforce a água e a sombra a meio do dia.';
-  if (o.vento >= 35) return 'Vento forte: reveja cercas, telheiros e coberturas.';
-  if (o.grupo === 'nevoeiro') return 'Nevoeiro: atenção nas deslocações e no maneio.';
-  if (o.maxima >= 26) return 'Dia quente: garanta água fresca disponível todo o dia.';
-  return 'Tempo calmo: bom dia para trabalhos no campo.';
+  if (o.grupo === 'trovoada') return t('meteo.conselho.trovoada');
+  if (o.grupo === 'neve') return t('meteo.conselho.neve');
+  if (o.minima <= 2) return t('meteo.conselho.frio');
+  if (o.grupo === 'chuva' || o.precipitacao >= 1) return t('meteo.conselho.chuva');
+  if (o.maxima >= 32) return t('meteo.conselho.calorForte');
+  if (o.vento >= 35) return t('meteo.conselho.vento');
+  if (o.grupo === 'nevoeiro') return t('meteo.conselho.nevoeiro');
+  if (o.maxima >= 26) return t('meteo.conselho.quente');
+  return t('meteo.conselho.calmo');
 }
 
 /** Coordenadas + nome do local para a consulta meteorológica. */

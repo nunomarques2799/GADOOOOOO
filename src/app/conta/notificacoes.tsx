@@ -377,7 +377,7 @@ function LinhaCategoria({
           onValueChange={onAtivaChange}
           trackColor={{ true: colors.primary, false: colors.borderStrong }}
           thumbColor={colors.white}
-          accessibilityLabel={`Notificações de ${rotuloCategoria[categoria]}`}
+          accessibilityLabel={t('notifs.deCategoria', { categoria: rotuloCategoria[categoria] })}
         />
       </View>
 
@@ -400,7 +400,7 @@ function LinhaCategoria({
               }}>
               <Text variant="h2">{antecedencia}</Text>
               <Text variant="caption" color={colors.textMuted}>
-                {antecedencia === 1 ? 'dia antes' : 'dias antes'}
+                {t('notifs.diasAntes', { n: antecedencia })}
               </Text>
             </View>
             <BotaoRedondo icone="plus" onPress={mais} rotulo={t('notif.maisDias')} />

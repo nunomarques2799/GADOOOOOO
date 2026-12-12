@@ -639,10 +639,10 @@ export default function NovoEventoScreen() {
     toast.sucesso(
       META[tipo].feito,
       cria
-        ? `${descricao}. A cria já está na lista: falta pôr-lhe o brinco.`
+        ? t('evento.criaNaLista', { descricao })
         : gravados === 1
           ? `${descricao} · ${formatDataPt(data)}`
-          : `${descricao} em ${gravados} animais, a ${formatDataPt(data)}`,
+          : t('evento.emNAnimais', { descricao, n: gravados, data: formatDataPt(data) }),
     );
 
     if (animalIds.length === 1) {
@@ -810,7 +810,7 @@ export default function NovoEventoScreen() {
                 {MODOS_COBRICAO.map((m) => (
                   <BigToggle
                     key={m}
-                    label={m === 'Touro' ? 'Touro' : 'Inseminação'}
+                    label={m === 'Touro' ? t('evento.touro') : t('evento.inseminacao')}
                     icon={m === 'Touro' ? 'gender-male' : 'needle'}
                     selected={modoCobricao === m}
                     onPress={() => setModoCobricao(m)}
@@ -818,7 +818,7 @@ export default function NovoEventoScreen() {
                 ))}
               </View>
             </Field>
-            <Field label={modoCobricao === 'Touro' ? 'Touro' : 'Sémen'} opcional>
+            <Field label={modoCobricao === 'Touro' ? t('evento.touro') : t('evento.semen')} opcional>
               {/* Sugestões, e não uma lista fechada. O touro é muitas vezes
                   emprestado, alugado ou uma palheta de sémen, e nenhum deles
                   está no efetivo — uma lista fechada obrigaria a inventar um
@@ -856,7 +856,7 @@ export default function NovoEventoScreen() {
               <TextField
                 value={touro}
                 onChangeText={setTouro}
-                placeholder={modoCobricao === 'Touro' ? 'Ex: Marquês' : 'Ex: Alentejano 4471'}
+                placeholder={modoCobricao === 'Touro' ? t('evento.exTouro') : t('evento.exSemen')}
                 icon={modoCobricao === 'Touro' ? 'cow' : 'flask-outline'}
                 autoCapitalize="words"
               />
@@ -867,7 +867,7 @@ export default function NovoEventoScreen() {
               </Text>
             </Field>
             <Aviso
-              texto={`A app começa a contar a partir de hoje: passados ${PrazosReproducao.diagnosticoAPartirDe} dias avisa que falta o diagnóstico de gestação.`}
+              texto={t('evento.avisoDiagnostico', { n: PrazosReproducao.diagnosticoAPartirDe })}
             />
           </>
         ) : null}
@@ -963,7 +963,7 @@ export default function NovoEventoScreen() {
               {lotesDisponiveis.map((l) => (
                 <Chip
                   key={l.medicamento.id}
-                  label={`${rotuloLote(l.medicamento)} · restam ${formatQuantidade(l.resta, l.medicamento.unidade)}`}
+                  label={t('evento.loteRestam', { lote: rotuloLote(l.medicamento), resta: formatQuantidade(l.resta, l.medicamento.unidade) })}
                   selected={loteId === l.medicamento.id}
                   onPress={() => escolherLote(loteId === l.medicamento.id ? undefined : l.medicamento.id)}
                 />
@@ -973,12 +973,12 @@ export default function NovoEventoScreen() {
               <View style={{ marginTop: spacing.sm }}>
                 <Text variant="caption" color={colors.textMuted} style={{ marginBottom: 4 }}>
                   {t('evento.quantoSeGastou', { unidade: loteEscolhido.medicamento.unidade })}
-                  {animalIds.length > 1 ? ' e POR ANIMAL' : ''}
+                  {animalIds.length > 1 ? t('evento.porAnimal') : ''}
                 </Text>
                 <TextField
                   value={quantidade}
                   onChangeText={setQuantidade}
-                  placeholder={`Ex: 20`}
+                  placeholder={t('evento.exQuantidade')}
                   icon="beaker-outline"
                   keyboardType="decimal-pad"
                 />
@@ -994,13 +994,13 @@ export default function NovoEventoScreen() {
                     }
                     style={{ marginTop: 4 }}>
                     {animalIds.length > 1
-                      ? `${animalIds.length} animais × ${formatQuantidade(quantidadeNum, loteEscolhido.medicamento.unidade)} = ${formatQuantidade(quantidadeNum * animalIds.length, loteEscolhido.medicamento.unidade)}. `
+                      ? t('evento.contaLote', { n: animalIds.length, uma: formatQuantidade(quantidadeNum, loteEscolhido.medicamento.unidade), total: formatQuantidade(quantidadeNum * animalIds.length, loteEscolhido.medicamento.unidade) })
                       : ''}
                     {t('evento.restamNesteLote', {
                       resta: formatQuantidade(loteEscolhido.resta, loteEscolhido.medicamento.unidade),
                     })}
                     {quantidadeNum * animalIds.length > loteEscolhido.resta
-                      ? ' Não chega: o registo grava na mesma, mas confira o que está na arrecadação.'
+                      ? t('evento.naoChega')
                       : ''}
                   </Text>
                 ) : null}
@@ -1063,7 +1063,7 @@ export default function NovoEventoScreen() {
                 {SEGURANCA_DIAS.map((d) => (
                   <Chip
                     key={d}
-                    label={d === 0 ? 'Nenhum' : `${d} dias`}
+                    label={d === 0 ? t('evento.nenhum') : t('evento.nDias', { n: d })}
                     selected={seguranca === d}
                     onPress={() => setSeguranca(d)}
                   />
@@ -1099,8 +1099,11 @@ export default function NovoEventoScreen() {
                 vezes esse total lançado na exploração. */}
             {animalIds.length > 1 && Number.isFinite(paraEuro(custo)) && paraEuro(custo) > 0 ? (
               <Text variant="caption" color={colors.textMuted} style={{ marginTop: 4 }}>
-                {animalIds.length} animais × {paraEuro(custo).toFixed(2).replace('.', ',')} € ={' '}
-                {(paraEuro(custo) * animalIds.length).toFixed(2).replace('.', ',')} € no total.
+                {t('evento.custoTotal', {
+                  n: animalIds.length,
+                  um: paraEuro(custo).toFixed(2).replace('.', ','),
+                  total: (paraEuro(custo) * animalIds.length).toFixed(2).replace('.', ','),
+                })}
               </Text>
             ) : null}
           </Field>

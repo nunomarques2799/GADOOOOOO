@@ -33,7 +33,7 @@ export default function AparenciaScreen() {
   function escolher(p: Paleta) {
     if (aAplicar || p.id === escolhida) return;
     confirmar(
-      `Mudar para "${p.nome}"?`,
+      t('aspeto.mudarPara', { nome: p.nome }),
       t('aspeto.vaiRecarregar'),
       () => {
         void aplicar(p);
@@ -52,7 +52,7 @@ export default function AparenciaScreen() {
       // vez de deixar o criador a olhar para uma app da mesma cor.
       avisar(
         t('idioma.escolhaGuardada'),
-        `A app fica com o aspeto "${p.nome}" da próxima vez que a abrir.`,
+        t('aspeto.ficaCom', { nome: p.nome }),
       );
       setAAplicar(false);
     }
@@ -63,8 +63,7 @@ export default function AparenciaScreen() {
       <Header title={t('aspeto.titulo')} />
       <Screen>
         <Text variant="body" color={colors.textSecondary} style={{ marginBottom: spacing.md }}>
-          {PALETAS.length} maneiras de a app se apresentar. Só muda o aspeto: os animais,
-          os alertas e os registos ficam exatamente como estão.
+          {t('aspeto.nManeiras', { n: PALETAS.length })}
         </Text>
 
         {/* Por famílias de cor: quem quer "um azul" salta direto ao sítio em
@@ -101,8 +100,6 @@ export default function AparenciaScreen() {
           <Icon name="information" size="md" color={colors.info} />
           <Text variant="secondary" color={colors.textSecondary} style={{ flex: 1 }}>
             {t('aspeto.coresDosAvisos')}
-            amarelo "esta semana" e o azul informação. É assim que se reconhecem de
-            relance.
           </Text>
         </View>
 
@@ -110,8 +107,7 @@ export default function AparenciaScreen() {
           variant="caption"
           color={colors.textMuted}
           style={{ marginTop: spacing.md, textAlign: 'center' }}>
-          A escolha fica na sua conta: os outros aparelhos onde entrar passam a
-          abrir com estas cores.
+          {t('aspeto.ficaNaConta')}
         </Text>
       </Screen>
     </View>
@@ -246,7 +242,7 @@ function CartaoPaleta({
               }}>
               <Icon name="check-circle" size="sm" color={colors.primary} />
               <Text variant="caption" color={colors.primaryDark}>
-                A usar
+                {t('aspeto.aUsar')}
               </Text>
             </View>
           ) : (
