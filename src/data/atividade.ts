@@ -19,6 +19,7 @@
  */
 
 import { formatDataHora } from './helpers';
+import { t, type ChaveTexto } from '@/i18n';
 import { supabase } from './supabase';
 
 /** As tabelas que ficam registadas. Espelha o `check` da coluna, no servidor. */
@@ -139,12 +140,8 @@ const NOME_TABELA: Record<TabelaAtividade, string> = {
   movimento: 'Dinheiro',
 };
 
-const VERBO: Record<TabelaAtividade, Record<AcaoAtividade, string>> = {
-  animal: { criou: 'Registou o animal', alterou: 'Alterou o animal', removeu: 'Tirou do efetivo' },
-  evento: { criou: 'Registou', alterou: 'Alterou o registo', removeu: 'Apagou o registo' },
-  terreno: { criou: 'Criou o terreno', alterou: 'Alterou o terreno', removeu: 'Apagou o terreno' },
-  movimento: { criou: 'Lançou', alterou: 'Alterou', removeu: 'Apagou' },
-};
+// Chave e não texto: o t() lê-se na hora, senão a tabela congelava a língua do arranque.
+const VERBO = (tabela: TabelaAtividade, acao: AcaoAtividade): string => t(`ativ.${tabela}.${acao}` as ChaveTexto);
 
 /**
  * A linha em português: "Alterou o animal · Malhada".
@@ -154,7 +151,7 @@ const VERBO: Record<TabelaAtividade, Record<AcaoAtividade, string>> = {
  * e é de propósito: uma fórmula genérica dava as doze erradas ao mesmo tempo.
  */
 export function frase(a: Atividade): string {
-  return VERBO[a.tabela][a.acao];
+  return VERBO(a.tabela, a.acao);
 }
 
 /** O que é isto, para a etiqueta ao lado da hora. */

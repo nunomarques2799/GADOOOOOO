@@ -1,4 +1,5 @@
 import type { Animal, Evento } from './types';
+import { t } from '@/i18n';
 
 /** Como um animal se relaciona com o que está imediatamente acima na árvore. */
 export type Parentesco = 'Mãe' | 'Pai' | 'Filha' | 'Filho';
@@ -86,9 +87,7 @@ export function avisosDeEliminacao(
   if (nCrias > 0) {
     const ehMae = animal.sexo === 'Fêmea';
     avisos.push(
-      nCrias === 1
-        ? `Uma cria deixa de ter ${ehMae ? 'esta mãe' : 'este pai'} na árvore genealógica.`
-        : `${nCrias} crias deixam de ter ${ehMae ? 'esta mãe' : 'este pai'} na árvore genealógica.`,
+      t(ehMae ? 'genealogia.criasPerdemMae' : 'genealogia.criasPerdemPai', { n: nCrias }),
     );
   }
 

@@ -18,6 +18,7 @@
  */
 
 import type { RoleMembro } from './types';
+import { t } from '@/i18n';
 
 /** Uma saída, como o servidor a guarda. */
 export type SaidaEquipa = {
@@ -126,9 +127,9 @@ export function rotuloFim(
   entrada: EntradaHistorico,
   formatarData: (iso: string) => string,
 ): string {
-  if (entrada.tipo === 'expirado') return `Acesso terminou a ${formatarData(entrada.fimEm)}`;
-  if (entrada.motivo === 'saiu') return `Saiu da equipa a ${formatarData(entrada.fimEm)}`;
-  return `Removido da equipa a ${formatarData(entrada.fimEm)}`;
+  if (entrada.tipo === 'expirado') return t('histEquipa.terminouA', { data: formatarData(entrada.fimEm) });
+  if (entrada.motivo === 'saiu') return t('histEquipa.saiuA', { data: formatarData(entrada.fimEm) });
+  return t('histEquipa.removidoA', { data: formatarData(entrada.fimEm) });
 }
 
 /**
@@ -152,16 +153,16 @@ export function quantoEsteve(entrada: EntradaHistorico): string | null {
   if (ms < 0) return null;
 
   const horas = Math.round(ms / 3_600_000);
-  if (horas < 1) return 'esteve menos de uma hora';
-  if (horas < 48) return horas === 1 ? 'esteve 1 hora' : `esteve ${horas} horas`;
+  if (horas < 1) return t('histEquipa.menosHora');
+  if (horas < 48) return t('histEquipa.esteveHoras', { n: horas });
 
   const dias = Math.round(ms / 86_400_000);
-  if (dias < 60) return `esteve ${dias} dias`;
+  if (dias < 60) return t('histEquipa.esteveDias', { n: dias });
 
   const meses = Math.round(dias / 30);
-  if (meses < 24) return `esteve ${meses} meses`;
+  if (meses < 24) return t('histEquipa.esteveMeses', { n: meses });
 
-  return `esteve ${Math.round(meses / 12)} anos`;
+  return t('histEquipa.esteveAnos', { n: Math.round(meses / 12) });
 }
 
 /** Quantos há de cada família, para a linha de resumo do topo. */
