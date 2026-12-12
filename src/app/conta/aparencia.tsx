@@ -3,7 +3,20 @@ import { Pressable, View } from 'react-native';
 
 import { Card, Header, Icon, Screen, Text } from '@/components/ui';
 import { avisar, confirmar } from '@/data/avisos';
-import { t } from '@/i18n';
+import { t, type ChaveTexto } from '@/i18n';
+
+// Os dados das paletas ficam em português; o ecrã traduz pelo id.
+const FAMILIA_CHAVE: Record<Familia, ChaveTexto> = {
+  Verdes: 'paleta.familia.verdes',
+  Azuis: 'paleta.familia.azuis',
+  'Roxos e rosas': 'paleta.familia.roxos',
+  Quentes: 'paleta.familia.quentes',
+  Neutros: 'paleta.familia.neutros',
+  Escuros: 'paleta.familia.escuros',
+};
+const nomePaleta = (p: Paleta) =>
+  p.id === 'terrabovina' ? p.nome : t(`paleta.${p.id}.nome` as ChaveTexto);
+const descricaoPaleta = (p: Paleta) => t(`paleta.${p.id}.descricao` as ChaveTexto);
 import {
   colors,
   FAMILIAS,
@@ -11,6 +24,7 @@ import {
   PALETAS,
   radii,
   spacing,
+  type Familia,
   type Paleta,
   type PaletaId,
 } from '@/theme';
@@ -74,7 +88,7 @@ export default function AparenciaScreen() {
               variant="label"
               color={colors.textSecondary}
               style={{ marginBottom: spacing.xs, marginLeft: spacing.xs }}>
-              {familia.toUpperCase()}
+              {t(FAMILIA_CHAVE[familia]).toUpperCase()}
             </Text>
             {paletasDe(familia).map((p) => (
               <CartaoPaleta
@@ -138,7 +152,7 @@ function CartaoPaleta({
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ selected: selecionada }}
-      accessibilityLabel={`${paleta.nome}. ${paleta.descricao}`}
+      accessibilityLabel={`${nomePaleta(paleta)}. ${descricaoPaleta(paleta)}`}
       style={({ pressed }) => [pressed && { opacity: 0.9 }]}>
       <Card
         padded={false}
@@ -224,9 +238,9 @@ function CartaoPaleta({
             borderTopColor: colors.border,
           }}>
           <View style={{ flex: 1 }}>
-            <Text variant="bodyStrong">{paleta.nome}</Text>
+            <Text variant="bodyStrong">{nomePaleta(paleta)}</Text>
             <Text variant="secondary" color={colors.textSecondary}>
-              {paleta.descricao}
+              {descricaoPaleta(paleta)}
             </Text>
           </View>
           {selecionada ? (
