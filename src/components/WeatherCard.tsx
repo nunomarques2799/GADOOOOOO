@@ -178,8 +178,8 @@ function LinhaDia({
         gap: spacing.sm,
         paddingVertical: destaque ? 2 : spacing.xs,
       }}
-      accessibilityLabel={`${rotulo}: ${dia.condicao}, máxima ${dia.maxima} graus, mínima ${dia.minima} graus${
-        chuva ? `, chuva ${chuva}` : ''
+      accessibilityLabel={`${t('meteo.diaFalado', { rotulo, condicao: dia.condicao, max: dia.maxima, min: dia.minima })}${
+        chuva ? t('meteo.chuvaFalada', { chuva }) : ''
       }`}>
       <Text
         variant={destaque ? 'bodyStrong' : 'secondary'}

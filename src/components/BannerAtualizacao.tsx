@@ -22,7 +22,7 @@ export function BannerAtualizacao() {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
         <Icon name="download-circle-outline" size="lg" color={colors.info} />
         <View style={{ flex: 1 }}>
-          <Text variant="bodyStrong">Nova versão pronta</Text>
+          <Text variant="bodyStrong">{t('banner.novaVersao')}</Text>
           <Text variant="secondary" color={colors.textSecondary}>
             {t('banner.jaDescarregada')}
           </Text>

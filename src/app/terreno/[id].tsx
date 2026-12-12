@@ -183,7 +183,7 @@ export default function TerrenoDetalheScreen() {
             botão que abre uma lista vazia. */}
         {podeMexerNoEfetivo && animaisNoTerreno.length > 0 && outrosTerrenos.length > 0 ? (
           <Button
-            label={`Mudar os ${animaisNoTerreno.length} para outro terreno`}
+            label={t('detTerreno.mudarOsN', { n: animaisNoTerreno.length })}
             icon="transfer-right"
             variant="secondary"
             onPress={() => setMoverAberto(true)}

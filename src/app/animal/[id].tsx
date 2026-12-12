@@ -439,7 +439,7 @@ export default function AnimalDetalheScreen() {
                 <InfoField
                   icon="calendar-clock"
                   label={reproducao.fase === 'coberta' ? t('ficha.cobertaHa') : t('ficha.porConfirmarHa')}
-                  value={`${reproducao.diasNaFase} dias${
+                  value={`${t('ficha.nDias', { n: reproducao.diasNaFase })}${
                     reproducao.detalheCobricao ? ` · ${reproducao.detalheCobricao}` : ''
                   }`}
                 />
@@ -452,7 +452,7 @@ export default function AnimalDetalheScreen() {
                     ? t('ficha.aindaNenhum')
                     : `${reproducao.partos}${
                         reproducao.diasDesdeUltimoParto != null
-                          ? ` · último há ${reproducao.diasDesdeUltimoParto} dias`
+                          ? ` · ${t('ficha.ultimoHaDias', { n: reproducao.diasDesdeUltimoParto })}`
                           : ''
                       }`
                 }
@@ -462,7 +462,7 @@ export default function AnimalDetalheScreen() {
                 <InfoField
                   icon="chart-timeline-variant"
                   label={t('repro.intervaloPartos')}
-                  value={`${reproducao.intervaloMedioPartos} dias em média`}
+                  value={t('ficha.diasEmMedia', { n: reproducao.intervaloMedioPartos })}
                   last
                 />
               ) : null}
@@ -841,8 +841,7 @@ function FormularioSaida({
           }}>
           <Icon name="information" size="md" color={colors.info} />
           <Text variant="secondary" color={colors.textSecondary} style={{ flex: 1 }}>
-            O preço é lançado por quem gere a exploração. Registe a saída: o valor
-            entra depois.
+            {t('ficha.precoDepois')}
           </Text>
         </View>
       ) : null}
@@ -877,7 +876,7 @@ function FormularioSaida({
         </View>
       </View>
       <Text variant="caption" color={colors.textMuted} style={{ marginTop: spacing.sm }}>
-        Fica um evento de {tipo === 'vendido' ? t('ficha.venda') : 'Morte'} registado no histórico.
+        {t('ficha.ficaEvento', { tipo: tipo === 'vendido' ? t('ficha.venda') : t('ficha.morte') })}
       </Text>
     </Card>
   );

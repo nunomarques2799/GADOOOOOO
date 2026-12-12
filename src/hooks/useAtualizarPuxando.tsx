@@ -3,6 +3,7 @@ import { RefreshControl } from 'react-native';
 
 import { acabarAtualizar, comecarAtualizar } from '@/components/IndicadorAtualizar';
 import { useGado } from '@/data/store';
+import { t } from '@/i18n';
 import { useToasts } from '@/data/toasts';
 
 /**
@@ -31,8 +32,8 @@ export function useAtualizarPuxando() {
       const leu = await recarregar();
       if (!leu) {
         toast.info(
-          'Sem ligação ao servidor',
-          'Continua a ver os dados guardados no aparelho. Volta a tentar sozinho quando houver rede.',
+          t('atualizar.semLigacao'),
+          t('atualizar.semLigacaoAjuda'),
         );
       }
     } finally {

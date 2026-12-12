@@ -32,7 +32,7 @@ export function SeletorAnimais({
   escolhidos,
   onMudar,
   varios = false,
-  vazio = 'Ainda não há animais registados.',
+  vazio = t('selAnimais.semAnimais'),
 }: {
   /** Os animais entre os quais escolher, já filtrados e ordenados por quem chama. */
   animais: Animal[];
@@ -203,8 +203,8 @@ export function SeletorAnimais({
               <Button
                 label={
                   procura.trim()
-                    ? `Escolher os ${aVista.length} à vista`
-                    : `Escolher os ${aVista.length} deste terreno`
+                    ? t('selAnimais.escolherAVista', { n: aVista.length })
+                    : t('selAnimais.escolherDoTerreno', { n: aVista.length })
                 }
                 icon="checkbox-multiple-marked-outline"
                 variant="secondary"
@@ -236,7 +236,7 @@ export function SeletorAnimais({
             {aVista.length === 0 ? (
               <Text variant="secondary" color={colors.textMuted}>
                 {procura.trim()
-                  ? `Nenhum animal corresponde a “${procura.trim()}”.`
+                  ? t('associar.nenhumCorresponde', { procura: procura.trim() })
                   : t('selAnimais.semAnimaisNoTerreno')}
               </Text>
             ) : null}
@@ -249,8 +249,7 @@ export function SeletorAnimais({
           não estavam à vista sem se perceber porquê. */}
       {varios && escondidos > 0 ? (
         <Text variant="caption" color={colors.textMuted} style={{ marginTop: spacing.xs }}>
-          Mais {escondidos} {escondidos === 1 ? 'animal escolhido' : 'animais escolhidos'} fora do
-          que está à vista.
+          {t('selAnimais.escondidosN', { n: escondidos })}
         </Text>
       ) : null}
     </>
@@ -282,8 +281,8 @@ function LinhaTerreno({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${nome}, ${quantos} ${quantos === 1 ? 'animal' : 'animais'}${
-        escolhidos > 0 ? `, ${escolhidos} escolhidos` : ''
+      accessibilityLabel={`${nome}, ${t('selAnimais.nAnimais', { n: quantos })}${
+        escolhidos > 0 ? t('selAnimais.virgulaEscolhidos', { n: escolhidos }) : ''
       }`}
       style={({ pressed }) => [
         {
@@ -310,8 +309,8 @@ function LinhaTerreno({
           {nome}
         </Text>
         <Text variant="secondary" color={colors.textSecondary}>
-          {quantos} {quantos === 1 ? 'animal' : 'animais'}
-          {escolhidos > 0 ? ` · ${escolhidos} escolhido${escolhidos === 1 ? '' : 's'}` : ''}
+          {t('selAnimais.nAnimais', { n: quantos })}
+          {escolhidos > 0 ? t('selAnimais.pontoEscolhidos', { n: escolhidos }) : ''}
         </Text>
       </View>
       <Icon name="chevron-right" size="md" color={colors.textMuted} />

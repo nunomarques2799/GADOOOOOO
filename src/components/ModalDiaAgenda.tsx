@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AlertItem } from '@/components/AlertItem';
 import { Badge, Button, Card, Folha, Icon, Text } from '@/components/ui';
 import { diaVizinho, rotuloDoDia, type EventoAgenda } from '@/data/agenda';
-import { MESES } from '@/data/calendario';
+import { diaPorExtenso } from '@/data/calendario';
 import type { Alerta } from '@/data/types';
 import { t } from '@/i18n';
 import { colors, radii, shadow, spacing } from '@/theme';
@@ -221,7 +221,7 @@ function tituloDoDia(dia: string): string {
   const anoAtual = new Date().getFullYear();
   // O ano só aparece quando não é o corrente: "3 de agosto de 2026" para um dia
   // desta semana é ruído no meio do título.
-  const porExtenso = `${d} de ${MESES[mes - 1]}${ano === anoAtual ? '' : ` de ${ano}`}`;
+  const porExtenso = diaPorExtenso(ano, mes - 1, d, ano !== anoAtual);
   return relativo ? `${relativo}, ${porExtenso}` : porExtenso;
 }
 
@@ -245,7 +245,7 @@ function LinhaEvento({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${evento.titulo}${evento.hora ? `, às ${evento.hora}` : ', todo o dia'}`}
+      accessibilityLabel={`${evento.titulo}${evento.hora ? t('agendaForm.asHora', { hora: evento.hora }) : t('agendaForm.todoODiaVirgula')}`}
       accessibilityHint={t('agenda.toqueParaVer')}
       style={({ pressed }) => [
         {

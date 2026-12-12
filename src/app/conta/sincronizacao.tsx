@@ -142,7 +142,7 @@ export default function SincronizacaoScreen() {
                   {!online
                     ? t('sinc.semLigacao')
                     : pendentesSinc > 0
-                      ? `${pendentesSinc} alteração${pendentesSinc > 1 ? 'ões' : ''} por enviar.`
+                      ? t('sinc.porEnviarN', { n: pendentesSinc })
                       : t('sinc.tudoEnviado')}
                 </Text>
               </View>
@@ -169,15 +169,14 @@ export default function SincronizacaoScreen() {
                 variant="label"
                 color={colors.textSecondary}
                 style={{ marginBottom: spacing.xs, marginLeft: spacing.xs }}>
-                O SERVIDOR RECUSOU A LEITURA
+                {t('sinc.servidorRecusou')}
               </Text>
               <Card>
                 <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' }}>
                   <Icon name="cloud-alert" size="lg" color={colors.warning} />
                   <View style={{ flex: 1, gap: spacing.xs }}>
                     <Text variant="secondary" color={colors.textSecondary}>
-                      O que está no ecrã é a última cópia guardada neste aparelho, e pode
-                      estar desatualizada. O servidor respondeu:
+                      {t('sinc.copiaDesatualizada')}
                     </Text>
                     <View
                       style={{
@@ -211,8 +210,7 @@ export default function SincronizacaoScreen() {
                     <Icon name="alert-circle-outline" size="lg" color={colors.danger} />
                     <View style={{ flex: 1 }}>
                       <Text variant="bodyStrong">
-                        {falhadas.length} alteraç{falhadas.length > 1 ? 'ões' : 'ão'} não
-                        guardada{falhadas.length > 1 ? 's' : ''}
+                        {t('sinc.naoGuardadasN', { n: falhadas.length })}
                       </Text>
                       <Text variant="secondary" color={colors.textSecondary}>
                         {nConflitos > 0
@@ -244,7 +242,7 @@ export default function SincronizacaoScreen() {
                             <Badge
                               tone={conflito ? 'warning' : 'danger'}
                               icon={conflito ? 'account-sync-outline' : 'lock-outline'}
-                              label={conflito ? 'alterado por outra pessoa' : 'sem permissão'}
+                              label={conflito ? t('sinc.alteradoPorOutra') : t('sinc.semPermissao')}
                             />
                           </View>
                           <Text variant="caption" color={colors.textSecondary}>
@@ -278,30 +276,28 @@ export default function SincronizacaoScreen() {
               variant="label"
               color={colors.textSecondary}
               style={{ marginBottom: spacing.xs, marginLeft: spacing.xs }}>
-              CÓPIA DE SEGURANÇA
+              {t('sinc.copiaSeguranca')}
             </Text>
             <Card>
               <View style={{ gap: spacing.sm }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                   <Icon name="database-arrow-down-outline" size="lg" color={colors.primary} />
                   <View style={{ flex: 1 }}>
-                    <Text variant="bodyStrong">Descarregar cópia dos dados</Text>
+                    <Text variant="bodyStrong">{t('sinc.descarregarCopiaTitulo')}</Text>
                     <Text variant="secondary" color={colors.textSecondary}>
-                      Um único ficheiro com tudo o que está no dispositivo:
-                      explorações, terrenos, animais e histórico. Útil para
-                      guardar noutro sítio, por precaução.
+                      {t('sinc.descarregarCopiaAjuda')}
                     </Text>
                   </View>
                 </View>
 
                 <View style={{ flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' }}>
-                  <Badge tone="neutral" icon="barn" label={`${exploracoes.length} explor.`} />
-                  <Badge tone="neutral" icon="grass" label={`${terrenos.length} terrenos`} />
-                  <Badge tone="brand" icon="cow" label={`${animais.length} animais`} />
+                  <Badge tone="neutral" icon="barn" label={t('sinc.nExplor', { n: exploracoes.length })} />
+                  <Badge tone="neutral" icon="grass" label={t('sinc.nTerrenos', { n: terrenos.length })} />
+                  <Badge tone="brand" icon="cow" label={t('sinc.nAnimais', { n: animais.length })} />
                   <Badge
                     tone="neutral"
                     icon="calendar-text-outline"
-                    label={`${eventos.length} eventos`}
+                    label={t('sinc.nEventos', { n: eventos.length })}
                   />
                 </View>
 

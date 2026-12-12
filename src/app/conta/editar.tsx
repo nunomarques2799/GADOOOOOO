@@ -49,7 +49,7 @@ export default function EditarDadosPessoaisScreen() {
     if (r.confirmarEmail) {
       avisar(
         t('editarConta.confirmeEmail'),
-        `Enviámos um link de confirmação para ${email.trim()}. Só depois de o abrir é que a troca de email fica em vigor.`,
+        t('editarConta.enviamosLink', { email: email.trim() }),
       );
     } else {
       avisar(t('editarConta.atualizados'), t('editarConta.guardadas'));
@@ -114,7 +114,6 @@ export default function EditarDadosPessoaisScreen() {
                 <Icon name="information-outline" size="md" color={colors.info} />
                 <Text variant="secondary" color={colors.textSecondary} style={{ flex: 1 }}>
                   {t('editarConta.modoOffline')}
-                  preciso iniciar sessão.
                 </Text>
               </View>
             </Card>

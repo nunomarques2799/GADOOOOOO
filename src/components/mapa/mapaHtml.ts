@@ -9,6 +9,8 @@
  * window.ReactNativeWebView.postMessage; na web usa window.parent.postMessage.
  */
 
+import { t } from '@/i18n';
+
 export type MapaHtmlOpcoes = {
   latitude?: number;
   longitude?: number;
@@ -57,7 +59,7 @@ export function mapaHtml({ latitude, longitude, selecionavel = false }: MapaHtml
 </head>
 <body>
   <div id="mapa"></div>
-  ${selecionavel ? '<div class="dica" id="dica">Toque no mapa para marcar o terreno</div>' : ''}
+  ${selecionavel ? `<div class="dica" id="dica">${t('mapa.toqueParaMarcar')}</div>` : ''}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     var CFG = ${cfg};

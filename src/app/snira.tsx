@@ -81,7 +81,7 @@ export default function SniraScreen() {
       );
       toast.sucesso(
         t('docs.descarregado'),
-        `${pendentes.length} ${pendentes.length === 1 ? 'comunicação' : 'comunicações'}`,
+        t('snira.nComunicacoes', { n: pendentes.length }),
       );
     } catch (e) {
       toast.erro(t('docs.semDescarga'), mensagemDeErro(e));
@@ -151,9 +151,7 @@ export default function SniraScreen() {
                 <View style={{ flexDirection: 'row', gap: spacing.sm }}>
                   <Icon name="information" size="md" color={colors.info} />
                   <Text variant="secondary" color={colors.textSecondary} style={{ flex: 1 }}>
-                    A app não comunica por si. Abra o iDigital, escreva o que está nesta lista
-                    e marque aqui cada linha à medida que a for fazendo: é isso que cala o
-                    aviso e para a contagem do prazo.
+                    {t('snira.explicacao')}
                   </Text>
                 </View>
                 <Button
@@ -286,14 +284,14 @@ function LinhaPendencia({
             </Text>
           )}
           <Text variant="caption" color={colors.textMuted} style={{ marginTop: 2 }}>
-            {formatDataPt(pendencia.data)} · prazo {formatDataPt(pendencia.prazo)}
+            {t('snira.dataEPrazo', { data: formatDataPt(pendencia.data), prazo: formatDataPt(pendencia.prazo) })}
           </Text>
           <Text variant="secondary" color={cor} style={{ marginTop: 2 }}>
             {atraso
-              ? `Em atraso há ${Math.abs(pendencia.diasRestantes)} dia(s)`
+              ? t('snira.emAtrasoHa', { n: Math.abs(pendencia.diasRestantes) })
               : pendencia.diasRestantes === 0
                 ? t('snira.ultimoDia')
-                : `Faltam ${pendencia.diasRestantes} dia(s)`}
+                : t('snira.faltamDias', { n: pendencia.diasRestantes })}
           </Text>
         </View>
       </Pressable>
@@ -303,7 +301,7 @@ function LinhaPendencia({
           onPress={onMarcar}
           disabled={aMarcar}
           accessibilityRole="button"
-          accessibilityLabel={`Marcar como comunicado: ${pendencia.rotulo}`}
+          accessibilityLabel={t('snira.marcarComunicado', { rotulo: pendencia.rotulo })}
           style={({ pressed }) => [
             {
               flexDirection: 'row',

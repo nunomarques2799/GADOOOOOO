@@ -27,6 +27,7 @@ import {
 
 import { guardar as guardarKv, ler as lerKv } from './armazenamento';
 import type { Alerta } from './types';
+import { t } from '@/i18n';
 
 /* ---- Categorias ---- */
 
@@ -43,13 +44,13 @@ export const CATEGORIAS = [
 export type Categoria = (typeof CATEGORIAS)[number];
 
 export const rotuloCategoria: Record<Categoria, string> = {
-  identificacao: 'Identificação (brinco)',
-  snira: 'Comunicação ao SNIRA',
-  parto: 'Partos previstos',
-  reproducao: 'Diagnósticos e cobrições em falta',
-  medicamento: 'Fim de tratamentos e intervalos de segurança',
-  vacinacao: 'Vacinações',
-  existencias: 'Validade e stock de medicamentos',
+  get identificacao() { return t('notifs.cat.identificacao'); },
+  get snira() { return t('notifs.cat.snira'); },
+  get parto() { return t('notifs.cat.parto'); },
+  get reproducao() { return t('notifs.cat.reproducao'); },
+  get medicamento() { return t('notifs.cat.medicamento'); },
+  get vacinacao() { return t('notifs.cat.vacinacao'); },
+  get existencias() { return t('notifs.cat.existencias'); },
 };
 
 export const iconeCategoria: Record<Categoria, string> = {

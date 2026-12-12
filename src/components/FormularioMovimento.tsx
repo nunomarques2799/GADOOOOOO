@@ -264,9 +264,7 @@ export function FormularioMovimento({
     };
     confirmar(
       t('formMovimento.eliminarMovimento'),
-      `Vai apagar ${formatEuro(movimento.valor)} ("${movimento.descricao}") das contas da `
-        + 'exploração. O saldo muda. Fica registado quem o apagou, mas o lançamento em si não '
-        + 'se recupera.',
+      t('formMovimento.apagarMensagem', { valor: formatEuro(movimento.valor), descricao: movimento.descricao ?? '' }),
       () => void executar(),
       { rotuloConfirmar: t('comum.eliminar'), destrutivo: true },
     );
@@ -613,7 +611,7 @@ function HistoricoMovimento({ movimento }: { movimento: Movimento }) {
         }}>
         {estado === 'a-carregar' ? (
           <Text variant="secondary" color={colors.textMuted} style={{ paddingVertical: spacing.sm }}>
-            A carregar…
+            {t('formMovimento.aCarregar')}
           </Text>
         ) : estado === 'erro' ? (
           <Text variant="secondary" color={colors.textMuted} style={{ paddingVertical: spacing.sm }}>

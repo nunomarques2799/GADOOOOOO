@@ -89,7 +89,7 @@ export default function AtividadeScreen() {
     () =>
       autores(linhas)
         .filter((a) => a.userId !== meuId)
-        .map((a) => ({ ...a, nome: nomeDe(a.userId) ?? 'Sem nome' })),
+        .map((a) => ({ ...a, nome: nomeDe(a.userId) ?? t('ativ.semNome') })),
     [linhas, meuId, nomeDe],
   );
 
@@ -127,9 +127,7 @@ export default function AtividadeScreen() {
         }}>
         <View style={coluna}>
           <Text variant="body" color={colors.textSecondary}>
-            O que cada pessoa alterou nas suas explorações, e a que horas. Fica
-            registado pelo servidor: ninguém o pode apagar nem mudar, nem sequer
-            quem fez a alteração.
+            {t('ativ.ajuda')}
           </Text>
 
           {erro ? (
@@ -138,7 +136,7 @@ export default function AtividadeScreen() {
                 <Icon name="alert-circle-outline" size="lg" color={colors.danger} />
                 <View style={{ flex: 1 }}>
                   <Text variant="bodyStrong" color={colors.danger}>
-                    Não foi possível carregar o registo
+                    {t('ativ.naoCarregou')}
                   </Text>
                   <Text variant="secondary" color={colors.textSecondary}>
                     {erro}
@@ -192,17 +190,17 @@ export default function AtividadeScreen() {
           {aCarregar && linhas.length === 0 ? (
             <Card>
               <Text variant="body" color={colors.textSecondary}>
-                A carregar o registo…
+                {t('ativ.aCarregar')}
               </Text>
             </Card>
           ) : visiveis.length === 0 ? (
             <EmptyState
               icon="history"
-              title={linhas.length === 0 ? 'Ainda não há alterações' : 'Nada com estes filtros'}
+              title={linhas.length === 0 ? t('ativ.semAlteracoes') : t('ativ.nadaFiltros')}
               message={
                 linhas.length === 0
-                  ? 'Assim que alguém da sua equipa registar ou alterar alguma coisa, aparece aqui com o dia e a hora.'
-                  : 'Experimente escolher outra pessoa, outra exploração, ou incluir as suas próprias alterações.'
+                  ? t('ativ.semAlteracoesAjuda')
+                  : t('ativ.nadaFiltrosAjuda')
               }
             />
           ) : (
@@ -220,7 +218,7 @@ export default function AtividadeScreen() {
                       <Linha
                         key={a.id}
                         atividade={a}
-                        nome={a.userId === meuId ? 'Você' : (nomeDe(a.userId) ?? 'Sem nome')}
+                        nome={a.userId === meuId ? t('ativ.voce') : (nomeDe(a.userId) ?? t('ativ.semNome'))}
                         exploracao={
                           minhas.length > 1 && !exploracaoId
                             ? minhas.find((e) => e.id === a.exploracaoId)?.nome
@@ -237,8 +235,7 @@ export default function AtividadeScreen() {
 
           {visiveis.length > 0 ? (
             <Text variant="caption" color={colors.textMuted} style={{ textAlign: 'center' }}>
-              Mostram-se as alterações mais recentes. O que aconteceu a um animal
-              em concreto vê-se no histórico dele.
+              {t('ativ.rodape')}
             </Text>
           ) : null}
         </View>

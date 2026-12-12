@@ -55,7 +55,7 @@ export function BannerAcessoExpirado() {
       <Aviso
         icone="clock-outline"
         cor={colors.info}
-        titulo={`O seu acesso acaba em breve (${faltaParaExpirar(aAcabar.expiraEm)})`}
+        titulo={t('banner.acessoAcabaTitulo', { falta: faltaParaExpirar(aAcabar.expiraEm) ?? '' })}
         texto={t('banner.acessoAcabaTexto')}
         rodape={rotuloPrazo(aAcabar.expiraEm, formatDataHora)}
       />

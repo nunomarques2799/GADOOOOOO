@@ -198,7 +198,7 @@ export function FolhaPermissoes({
             {pessoa.nome}
           </Text>
           <Text variant="secondary" color={colors.textSecondary}>
-            O que pode alterar {vinculo ? `em ${vinculo.nomeExploracao}` : ''}
+            {vinculo ? t('permissoes.oQuePodeEm', { nome: vinculo.nomeExploracao }) : t('permissoes.oQuePode')}
           </Text>
         </View>
         <Pressable
@@ -240,15 +240,14 @@ export function FolhaPermissoes({
         {!vinculo ? (
           <Card>
             <Text variant="body" color={colors.textSecondary}>
-              Esta pessoa já não está ligada a nenhuma das suas explorações.
+              {t('permissoes.semLigacao')}
             </Text>
           </Card>
         ) : vinculo.role === 'admin' ? (
           <Card>
-            <Text variant="bodyStrong">Dono da exploração</Text>
+            <Text variant="bodyStrong">{t('permissoes.dono')}</Text>
             <Text variant="secondary" color={colors.textSecondary}>
-              Quem é dono pode tudo, e isso não se ajusta: sem isto, uma exploração podia
-              ficar sem ninguém que lhe consiga mexer.
+              {t('permissoes.donoAjuda')}
             </Text>
           </Card>
         ) : vinculo.role === 'supervisor' ? (
@@ -300,7 +299,7 @@ export function FolhaPermissoes({
             <Pressable
               onPress={() => onVerAtividade(pessoa.userId)}
               accessibilityRole="button"
-              accessibilityLabel={`Ver o que ${pessoa.nome} alterou`}
+              accessibilityLabel={t('permissoes.verAlterou', { nome: pessoa.nome })}
               style={({ pressed }) => [
                 {
                   flexDirection: 'row',
@@ -312,7 +311,7 @@ export function FolhaPermissoes({
               ]}>
               <Icon name="history" size="sm" color={colors.primary} />
               <Text variant="secondary" color={colors.primary} style={{ flex: 1 }}>
-                Ver o que {pessoa.nome} alterou
+                {t('permissoes.verAlterou', { nome: pessoa.nome })}
               </Text>
               <Icon name="chevron-right" size="sm" color={colors.primary} />
             </Pressable>
@@ -320,7 +319,7 @@ export function FolhaPermissoes({
             <Pressable
               onPress={() => onAbrirEquipa(vinculo.exploracaoId)}
               accessibilityRole="button"
-              accessibilityLabel={`Abrir a equipa de ${vinculo.nomeExploracao}`}
+              accessibilityLabel={t('permissoes.abrirEquipa', { nome: vinculo.nomeExploracao })}
               style={({ pressed }) => [
                 {
                   flexDirection: 'row',
@@ -332,7 +331,7 @@ export function FolhaPermissoes({
               ]}>
               <Icon name="account-multiple" size="sm" color={colors.primary} />
               <Text variant="secondary" color={colors.primary} style={{ flex: 1 }}>
-                Remover da equipa de {vinculo.nomeExploracao}
+                {t('permissoes.removerDe', { nome: vinculo.nomeExploracao })}
               </Text>
               <Icon name="chevron-right" size="sm" color={colors.primary} />
             </Pressable>
@@ -362,7 +361,7 @@ export function FolhaPermissoes({
             backgroundColor: colors.surface,
           }}>
           <Button
-            label={mexido ? 'Guardar permissões' : 'Fechar'}
+            label={mexido ? t('permissoes.guardar') : t('permissoes.fechar')}
             icon={mexido ? 'check' : 'close'}
             onPress={mexido ? guardar : onFechar}
             loading={aGuardar}
@@ -450,7 +449,7 @@ function SeccaoPrazo({
           color={terminou ? colors.danger : vinculo.expiraEm ? colors.warning : colors.textSecondary}
         />
         <View style={{ flex: 1 }}>
-          <Text variant="bodyStrong">Tempo de acesso</Text>
+          <Text variant="bodyStrong">{t('permissoes.tempoAcesso')}</Text>
           <Text
             variant="secondary"
             color={terminou ? colors.danger : colors.textSecondary}>
@@ -476,7 +475,7 @@ function SeccaoPrazo({
         {DURACOES_ACESSO.slice(0, 4).map((d) => (
           <Chip
             key={d.horas}
-            label={terminou ? `Reabrir ${d.label}` : d.label}
+            label={terminou ? t('equipaExpl.reabrirDuracao', { duracao: d.label }) : d.label}
             onPress={() => pedirEMudar(d.horas)}
           />
         ))}
@@ -516,9 +515,9 @@ function SeccaoPrazo({
             onChangeText={setDia}
             placeholder={t('agenda.exDia')}
             permitirFuturo
-            rotuloCalendario="Dia em que o acesso termina"
+            rotuloCalendario={t('permissoes.diaTermina')}
           />
-          <CampoHora value={hora} onChangeText={setHora} rotuloRelogio="Hora a que o acesso termina" />
+          <CampoHora value={hora} onChangeText={setHora} rotuloRelogio={t('permissoes.horaTermina')} />
           <View style={{ flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' }}>
             {HORAS_SUGERIDAS.map((h) => (
               <Chip key={h} label={h} selected={hora === h} onPress={() => setHora(h)} />
@@ -527,7 +526,7 @@ function SeccaoPrazo({
           {/* O que ficou escolhido, por extenso: reler os dígitos que se acabou
               de escrever é ler o mesmo engano duas vezes. */}
           <Text variant="secondary" color={problema ? colors.danger : colors.primaryDark}>
-            {problema ?? `Termina a ${formatDataHora(fimEscolhido as string)}.`}
+            {problema ?? t('equipaExpl.terminaA', { data: formatDataHora(fimEscolhido as string) })}
           </Text>
           <Button
             label={t('acesso.marcarEstaHora')}
@@ -627,8 +626,8 @@ function ResumoPapel({ role }: { role: RoleMembro }) {
           </Text>
           <Text variant="secondary" color={colors.textSecondary}>
             {role === 'veterinario'
-              ? 'De início trata dos animais: fichas, vacinas, medicamentos e certificar uma morte. Não mexe em terrenos nem nas contas.'
-              : 'De início faz o maneio todo: animais, terrenos, saídas e as despesas que traz do armazém. Não mexe nas receitas nem na equipa.'}
+              ? t('permissoes.inicioVet')
+              : t('permissoes.inicioTrab')}
           </Text>
         </View>
       </View>

@@ -429,7 +429,7 @@ export function FormularioMedicamento({
             </Text>
           ) : validadeIso ? (
             <Text variant="caption" color={colors.textMuted} style={{ marginTop: 4 }}>
-              A app avisa 30 dias antes de {formatDataPt(validadeIso)}.
+              {t('formMed.avisa30', { data: formatDataPt(validadeIso) })}
             </Text>
           ) : null}
         </Field>
@@ -610,7 +610,7 @@ export function FormularioMedicamento({
           shadow.lg,
         ]}>
         <Button
-          label={aGravar ? 'A guardar…' : editar ? 'Guardar alterações' : 'Registar entrada'}
+          label={aGravar ? t('formMed.aGuardar') : editar ? t('formMed.guardarAlteracoes') : t('formMed.registarEntrada')}
           concluido={visto.concluido}
           icon="check"
           loading={aGravar}

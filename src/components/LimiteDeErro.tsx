@@ -98,8 +98,7 @@ export class LimiteDeErro extends Component<Props, State> {
 
           {/* A primeira pergunta de quem vê isto é "perdi os meus animais?". */}
           <Text style={{ fontSize: 17, lineHeight: 25, color: '#5B604D', textAlign: 'center' }}>
-            {t('erro.dadosSeguros')}
-            Toque em "Tentar de novo" para voltar à app.
+            {t('erro.dadosSeguros')} {t('erro.toqueTentar')}
           </Text>
 
           <Pressable
@@ -116,7 +115,7 @@ export class LimiteDeErro extends Component<Props, State> {
               opacity: pressed ? 0.9 : 1,
             })}>
             <Text style={{ fontSize: 18, fontWeight: '800', color: '#FBF7F0' }}>
-              Tentar de novo
+              {t('erro.tentarDeNovo')}
             </Text>
           </Pressable>
 
@@ -135,7 +134,7 @@ export class LimiteDeErro extends Component<Props, State> {
               opacity: pressed ? 0.9 : 1,
             })}>
             <Text style={{ fontSize: 18, fontWeight: '800', color: '#22281A' }}>
-              Enviar detalhes a quem dá apoio
+              {t('erro.enviarDetalhesApoio')}
             </Text>
           </Pressable>
 
@@ -148,7 +147,7 @@ export class LimiteDeErro extends Component<Props, State> {
             {erro.message}
           </Text>
           <Text style={{ fontSize: 13, color: '#5D624E', textAlign: 'center' }}>
-            versão {VERSAO_APP}
+            {t('erro.versao', { v: VERSAO_APP })}
           </Text>
         </ScrollView>
       </View>

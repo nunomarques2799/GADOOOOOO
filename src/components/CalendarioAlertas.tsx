@@ -11,6 +11,7 @@ import {
   mesVizinho,
   piorGravidade,
   rotuloMes,
+  diaPorExtenso,
 } from '@/data/calendario';
 import type { Alerta, AlertaGravidade } from '@/data/types';
 import { t } from '@/i18n';
@@ -185,9 +186,7 @@ export function CalendarioAlertas({
           }}>
           <Icon name="information" size="md" color={colors.info} />
           <Text variant="secondary" color={colors.textSecondary} style={{ flex: 1 }}>
-            {semData === 1
-              ? 'Há 1 aviso sem dia marcado (por exemplo, um animal sem nenhuma vacinação registada). Está na lista.'
-              : `Há ${semData} avisos sem dia marcado (por exemplo, animais sem nenhuma vacinação registada). Estão na lista.`}
+            {t('calendario.semDiaN', { n: semData })}
           </Text>
         </View>
       ) : null}
@@ -199,8 +198,8 @@ export function CalendarioAlertas({
 function tituloDoDia(chave: string, chaveHoje: string): string {
   const [ano, mes, dia] = chave.split('-').map(Number);
   const d = new Date(ano, mes - 1, dia);
-  const porExtenso = `${d.getDate()} de ${rotuloMes(ano, mes - 1)}`;
-  return chave === chaveHoje ? `Hoje, ${porExtenso}` : porExtenso;
+  const porExtenso = diaPorExtenso(ano, mes - 1, d.getDate(), true);
+  return chave === chaveHoje ? t('calendario.hojeDia', { dia: porExtenso }) : porExtenso;
 }
 
 function Seta({
@@ -271,8 +270,8 @@ function Dia({
       accessibilityState={{ selected: escolhido }}
       accessibilityLabel={
         quantos === 0
-          ? `${descricao}. Nada marcado.`
-          : `${descricao}. ${quantos} ${quantos === 1 ? 'aviso' : 'avisos'}.`
+          ? t('calendario.diaNadaMarcado', { dia: descricao })
+          : t('calendario.nAvisos', { dia: descricao, n: quantos })
       }
       style={({ pressed }) => [
         {

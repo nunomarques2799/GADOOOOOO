@@ -39,7 +39,7 @@ export function CampoHora({
   onChangeText,
   placeholder = 'hh:mm',
   icon = 'clock-outline',
-  rotuloRelogio = 'Escolher a hora',
+  rotuloRelogio = t('campo.escolherAHora'),
 }: CampoHoraProps) {
   const [aberto, setAberto] = useState(false);
 
@@ -115,7 +115,7 @@ export function CampoHora({
                 shadow.lg,
               ]}>
               <Text variant="h3" style={{ marginBottom: spacing.sm }}>
-                Escolher hora
+                {t('campo.escolherHora')}
               </Text>
               <DateTimePicker
                 value={semente}

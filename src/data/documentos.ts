@@ -11,6 +11,7 @@
  */
 
 import type { IconName } from '@/components/ui';
+import { t } from '@/i18n';
 
 /**
  * As gavetas. São poucas de propósito: uma lista de vinte categorias faz com
@@ -79,13 +80,13 @@ export function iconeCategoria(c: CategoriaDocumento): IconName {
 export function explicacaoCategoria(c: CategoriaDocumento): string {
   switch (c) {
     case 'Financeiro':
-      return 'Faturas, recibos, talões: o que se paga e o que se recebe.';
+      return t('gaveta.explica.financeiro');
     case 'Sanidade':
-      return 'Guias de circulação, atestados, receitas do veterinário.';
+      return t('gaveta.explica.sanidade');
     case 'Documentos pessoais':
-      return 'Cartões, licenças, contratos: o que é seu e não da exploração.';
+      return t('gaveta.explica.pessoais');
     case 'Outros':
-      return 'Tudo o que não cabe nas anteriores.';
+      return t('gaveta.explica.outros');
   }
 }
 

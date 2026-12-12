@@ -182,6 +182,12 @@ export function mesVizinho(ano: number, mes: number, passo: number): { ano: numb
  * chave do dicionário com um `{mes} de {ano}`: a FORMA da frase muda, não só as
  * palavras.
  */
+/** "3 de julho" / "July 3", com o ano no fim se `comAno` ("3 de julho de 2026" / "July 3, 2026"). */
+export function diaPorExtenso(ano: number, mes: number, dia: number, comAno: boolean): string {
+  if (idiomaAtual() === 'en') return `${MESES_EN[mes]} ${dia}${comAno ? `, ${ano}` : ''}`;
+  return `${dia} de ${MESES[mes]}${comAno ? ` de ${ano}` : ''}`;
+}
+
 export function rotuloMes(ano: number, mes: number): string {
   if (idiomaAtual() === 'en') return `${MESES_EN[mes]} ${ano}`;
   return `${MESES[mes]} de ${ano}`;

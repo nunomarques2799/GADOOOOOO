@@ -3,7 +3,20 @@ import { Pressable, View } from 'react-native';
 
 import { Card, Header, Icon, Screen, Text } from '@/components/ui';
 import { avisar, confirmar } from '@/data/avisos';
-import { t } from '@/i18n';
+import { t, type ChaveTexto } from '@/i18n';
+
+// Os dados das paletas ficam em português; o ecrã traduz pelo id.
+const FAMILIA_CHAVE: Record<Familia, ChaveTexto> = {
+  Verdes: 'paleta.familia.verdes',
+  Azuis: 'paleta.familia.azuis',
+  'Roxos e rosas': 'paleta.familia.roxos',
+  Quentes: 'paleta.familia.quentes',
+  Neutros: 'paleta.familia.neutros',
+  Escuros: 'paleta.familia.escuros',
+};
+const nomePaleta = (p: Paleta) =>
+  p.id === 'terrabovina' ? p.nome : t(`paleta.${p.id}.nome` as ChaveTexto);
+const descricaoPaleta = (p: Paleta) => t(`paleta.${p.id}.descricao` as ChaveTexto);
 import {
   colors,
   FAMILIAS,
@@ -11,6 +24,7 @@ import {
   PALETAS,
   radii,
   spacing,
+  type Familia,
   type Paleta,
   type PaletaId,
 } from '@/theme';
@@ -33,7 +47,7 @@ export default function AparenciaScreen() {
   function escolher(p: Paleta) {
     if (aAplicar || p.id === escolhida) return;
     confirmar(
-      `Mudar para "${p.nome}"?`,
+      t('aspeto.mudarPara', { nome: p.nome }),
       t('aspeto.vaiRecarregar'),
       () => {
         void aplicar(p);
@@ -52,7 +66,7 @@ export default function AparenciaScreen() {
       // vez de deixar o criador a olhar para uma app da mesma cor.
       avisar(
         t('idioma.escolhaGuardada'),
-        `A app fica com o aspeto "${p.nome}" da próxima vez que a abrir.`,
+        t('aspeto.ficaCom', { nome: p.nome }),
       );
       setAAplicar(false);
     }
@@ -63,8 +77,7 @@ export default function AparenciaScreen() {
       <Header title={t('aspeto.titulo')} />
       <Screen>
         <Text variant="body" color={colors.textSecondary} style={{ marginBottom: spacing.md }}>
-          {PALETAS.length} maneiras de a app se apresentar. Só muda o aspeto: os animais,
-          os alertas e os registos ficam exatamente como estão.
+          {t('aspeto.nManeiras', { n: PALETAS.length })}
         </Text>
 
         {/* Por famílias de cor: quem quer "um azul" salta direto ao sítio em
@@ -75,7 +88,7 @@ export default function AparenciaScreen() {
               variant="label"
               color={colors.textSecondary}
               style={{ marginBottom: spacing.xs, marginLeft: spacing.xs }}>
-              {familia.toUpperCase()}
+              {t(FAMILIA_CHAVE[familia]).toUpperCase()}
             </Text>
             {paletasDe(familia).map((p) => (
               <CartaoPaleta
@@ -101,8 +114,6 @@ export default function AparenciaScreen() {
           <Icon name="information" size="md" color={colors.info} />
           <Text variant="secondary" color={colors.textSecondary} style={{ flex: 1 }}>
             {t('aspeto.coresDosAvisos')}
-            amarelo "esta semana" e o azul informação. É assim que se reconhecem de
-            relance.
           </Text>
         </View>
 
@@ -110,8 +121,7 @@ export default function AparenciaScreen() {
           variant="caption"
           color={colors.textMuted}
           style={{ marginTop: spacing.md, textAlign: 'center' }}>
-          A escolha fica na sua conta: os outros aparelhos onde entrar passam a
-          abrir com estas cores.
+          {t('aspeto.ficaNaConta')}
         </Text>
       </Screen>
     </View>
@@ -142,7 +152,7 @@ function CartaoPaleta({
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ selected: selecionada }}
-      accessibilityLabel={`${paleta.nome}. ${paleta.descricao}`}
+      accessibilityLabel={`${nomePaleta(paleta)}. ${descricaoPaleta(paleta)}`}
       style={({ pressed }) => [pressed && { opacity: 0.9 }]}>
       <Card
         padded={false}
@@ -228,9 +238,9 @@ function CartaoPaleta({
             borderTopColor: colors.border,
           }}>
           <View style={{ flex: 1 }}>
-            <Text variant="bodyStrong">{paleta.nome}</Text>
+            <Text variant="bodyStrong">{nomePaleta(paleta)}</Text>
             <Text variant="secondary" color={colors.textSecondary}>
-              {paleta.descricao}
+              {descricaoPaleta(paleta)}
             </Text>
           </View>
           {selecionada ? (
@@ -246,7 +256,7 @@ function CartaoPaleta({
               }}>
               <Icon name="check-circle" size="sm" color={colors.primary} />
               <Text variant="caption" color={colors.primaryDark}>
-                A usar
+                {t('aspeto.aUsar')}
               </Text>
             </View>
           ) : (

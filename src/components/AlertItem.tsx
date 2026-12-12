@@ -122,7 +122,7 @@ export function AlertItem({
         <Pressable
           onPress={() => onDispensar?.(alerta)}
           accessibilityRole="button"
-          accessibilityLabel={`Dispensar aviso: ${alerta.titulo}`}
+          accessibilityLabel={t('alertas.dispensarNome', { titulo: alerta.titulo })}
           accessibilityHint={t('alertas.dispensarAjuda')}
           hitSlop={spacing.xs}
           style={({ pressed }) => [

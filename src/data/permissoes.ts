@@ -291,29 +291,29 @@ export function permissoesEfetivas(
 export function legendaCapacidade(c: Capacidade): string {
   switch (c) {
     case 'editarExploracao':
-      return 'Editar a exploração';
+      return t('cap.editarExploracao.legenda');
     case 'eliminarExploracao':
-      return 'Eliminar a exploração';
+      return t('cap.eliminarExploracao.legenda');
     case 'gerirEquipa':
-      return 'Gerir a equipa';
+      return t('cap.gerirEquipa.legenda');
     case 'gerirTerrenos':
-      return 'Terrenos';
+      return t('cap.gerirTerrenos.legenda');
     case 'editarAnimais':
-      return 'Fichas dos animais';
+      return t('cap.editarAnimais.legenda');
     case 'registarTratamentos':
-      return 'Tratamentos e registos';
+      return t('cap.registarTratamentos.legenda');
     case 'eliminarAnimais':
-      return 'Eliminar animais';
+      return t('cap.eliminarAnimais.legenda');
     case 'registarSaida':
-      return 'Mortes e vendas';
+      return t('cap.registarSaida.legenda');
     case 'marcarEventos':
-      return 'Marcar eventos';
+      return t('cap.marcarEventos.legenda');
     case 'registarDespesa':
-      return 'Despesas';
+      return t('cap.registarDespesa.legenda');
     case 'registarReceita':
-      return 'Receitas';
+      return t('cap.registarReceita.legenda');
     case 'registarCustoTratamento':
-      return 'Custo dos tratamentos';
+      return t('cap.registarCustoTratamento.legenda');
   }
 }
 
@@ -321,29 +321,29 @@ export function legendaCapacidade(c: Capacidade): string {
 export function explicacaoCapacidade(c: Capacidade): string {
   switch (c) {
     case 'editarExploracao':
-      return 'Mudar nome, marca de exploração, NIF ou localização.';
+      return t('cap.editarExploracao.explicacao');
     case 'eliminarExploracao':
-      return 'Apagar a exploração com terrenos, animais e histórico.';
+      return t('cap.eliminarExploracao.explicacao');
     case 'gerirEquipa':
-      return 'Convidar e remover pessoas desta exploração.';
+      return t('cap.gerirEquipa.explicacao');
     case 'gerirTerrenos':
-      return 'Criar, editar e apagar terrenos, e mudar animais de terreno.';
+      return t('cap.gerirTerrenos.explicacao');
     case 'editarAnimais':
-      return 'Registar animais novos e corrigir a ficha: nome, brinco, raça, datas, e o terreno onde o animal anda.';
+      return t('cap.editarAnimais.explicacao');
     case 'registarTratamentos':
-      return 'Lançar vacinas, medicamentos, partos e pesagens na ficha de um animal, sem poder alterar a ficha em si.';
+      return t('cap.registarTratamentos.explicacao');
     case 'eliminarAnimais':
-      return 'Tirar um animal da lista para sempre. O registo fica guardado no histórico do efetivo, com o nome de quem o eliminou.';
+      return t('cap.eliminarAnimais.explicacao');
     case 'registarSaida':
-      return 'Marcar um animal como falecido ou vendido.';
+      return t('cap.registarSaida.explicacao');
     case 'marcarEventos':
-      return 'Marcar no calendário da exploração o que aí vem: a feira, a entrega da ração, o dia de carregar.';
+      return t('cap.marcarEventos.explicacao');
     case 'registarDespesa':
-      return 'Lançar o que se gastou: ração, gasóleo, energia, rendas.';
+      return t('cap.registarDespesa.explicacao');
     case 'registarReceita':
-      return 'Lançar o que entrou: vendas, leite, subsídios, e o preço de uma venda.';
+      return t('cap.registarReceita.explicacao');
     case 'registarCustoTratamento':
-      return 'Escrever o custo (€) de uma vacina ou de um medicamento que está a registar.';
+      return t('cap.registarCustoTratamento.explicacao');
   }
 }
 

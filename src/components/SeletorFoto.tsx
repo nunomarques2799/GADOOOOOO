@@ -73,7 +73,7 @@ export function SeletorFoto({
         disabled={aProcessar}
         accessibilityRole="button"
         accessibilityLabel={
-          foto ? `Mudar a fotografia ${assunto}` : `Adicionar uma fotografia ${assunto}`
+          foto ? t('foto.mudar', { assunto }) : t('foto.adicionar', { assunto })
         }
         style={({ pressed }) => [
           {
@@ -136,7 +136,7 @@ export function SeletorFoto({
           />
         ) : null}
         <Button
-          label={suportaCamera ? 'Galeria' : 'Escolher foto'}
+          label={suportaCamera ? t('foto.galeria') : t('foto.escolher')}
           icon="image-multiple-outline"
           variant="secondary"
           fullWidth={false}
@@ -151,7 +151,7 @@ export function SeletorFoto({
           accessibilityLabel={t('foto.remover')}
           style={({ pressed }) => [{ marginTop: spacing.xs, padding: 4 }, pressed && { opacity: 0.6 }]}>
           <Text variant="secondary" color={colors.danger}>
-            Remover fotografia
+            {t('foto.removerCurto')}
           </Text>
         </Pressable>
       ) : null}

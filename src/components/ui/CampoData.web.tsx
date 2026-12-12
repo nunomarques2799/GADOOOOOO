@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { t } from '@/i18n';
 import { Platform, Pressable, TextInput, View } from 'react-native';
 
 import { colors, fontFamily, radii, sizes, spacing } from '@/theme';
@@ -26,7 +27,7 @@ export function CampoData({
   placeholder,
   icon = 'calendar-edit',
   permitirFuturo = false,
-  rotuloCalendario = 'Escolher no calendário',
+  rotuloCalendario = t('campo.escolherNoCalendario'),
 }: CampoDataProps) {
   // Só no browser real (a app de computador é web). No React Native Web dentro
   // de um teste não há `document`, e o input HTML não existe — mas aí também
