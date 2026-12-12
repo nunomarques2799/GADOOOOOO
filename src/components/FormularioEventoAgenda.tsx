@@ -100,7 +100,7 @@ export function FormularioEventoAgenda({
       return;
     }
     if (!exploracaoId) {
-      setErro('Escolha a exploração a que este evento pertence.');
+      setErro(t('agendaForm.escolhaExploracao'));
       return;
     }
     setAGravar(true);
@@ -120,12 +120,12 @@ export function FormularioEventoAgenda({
         publico,
       });
       await visto.mostrar();
-      toast.sucesso(editar ? 'Evento guardado' : 'Evento marcado', titulo.trim());
+      toast.sucesso(editar ? t('agendaForm.guardado') : t('agendaForm.marcado'), titulo.trim());
       router.back();
     } catch (e) {
       const razao = mensagemDeErro(e);
       setErro(razao);
-      toast.erro(editar ? 'Evento não guardado' : 'Evento não marcado', razao);
+      toast.erro(editar ? t('agendaForm.naoGuardado') : t('agendaForm.naoMarcado'), razao);
     } finally {
       setAGravar(false);
     }
@@ -134,16 +134,16 @@ export function FormularioEventoAgenda({
   function eliminar() {
     if (!evento) return;
     confirmar(
-      'Eliminar evento',
-      `Vai apagar "${evento.titulo}" do calendário. Não apaga mais nada.`,
+      t('agendaForm.eliminarTitulo'),
+      t('agendaForm.eliminarMensagem', { titulo: evento.titulo }),
       () => {
         void (async () => {
           try {
             await eliminarEvento(evento.id);
-            toast.sucesso('Evento eliminado', evento.titulo);
+            toast.sucesso(t('agendaForm.eliminado'), evento.titulo);
             router.back();
           } catch (e) {
-            toast.erro('Não foi possível eliminar', mensagemDeErro(e));
+            toast.erro(t('agendaForm.naoEliminou'), mensagemDeErro(e));
           }
         })();
       },
@@ -157,7 +157,7 @@ export function FormularioEventoAgenda({
   if (!podeEmAlguma('marcarEventos')) {
     return (
       <EcraComTeclado>
-        <Header title={editar ? 'Editar evento' : 'Novo evento'} />
+        <Header title={editar ? t('agendaForm.editar') : t('agendaForm.novo')} />
         <EmptyState
           icon="lock-outline"
           title={t('agenda.semPermissaoTitulo')}
@@ -182,14 +182,13 @@ export function FormularioEventoAgenda({
 
   return (
     <EcraComTeclado>
-      <Header title={editar ? 'Editar evento' : 'Novo evento'} />
+      <Header title={editar ? t('agendaForm.editar') : t('agendaForm.novo')} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.huge * 2 }}>
         <Text variant="secondary" color={colors.textSecondary} style={{ marginBottom: spacing.md }}>
-          O que aí vem: a feira, a entrega da ração, o dia de carregar. Fica no calendário
-          do Início.
+          {t('agendaForm.ajuda')}
         </Text>
 
         <Field label={t('guardarDoc.oQueE')} obrigatorio>
@@ -223,11 +222,11 @@ export function FormularioEventoAgenda({
                 color={comHora ? colors.primary : colors.textMuted}
               />
               <View style={{ flex: 1 }}>
-                <Text variant="bodyStrong">{comHora ? 'A uma hora certa' : 'Todo o dia'}</Text>
+                <Text variant="bodyStrong">{comHora ? t('agendaForm.horaCerta') : t('agendaForm.todoODia')}</Text>
                 <Text variant="secondary" color={colors.textSecondary}>
                   {comHora
-                    ? 'O calendário mostra a hora ao lado do evento.'
-                    : 'Sem hora marcada. Aparece no topo do dia.'}
+                    ? t('agendaForm.horaAjuda')
+                    : t('agendaForm.semHoraAjuda')}
                 </Text>
               </View>
               <Switch
@@ -241,7 +240,7 @@ export function FormularioEventoAgenda({
 
             {comHora ? (
               <View style={{ marginTop: spacing.sm, gap: spacing.sm }}>
-                <CampoHora value={hora} onChangeText={setHora} rotuloRelogio="Escolher a hora" />
+                <CampoHora value={hora} onChangeText={setHora} rotuloRelogio={t('agendaForm.escolherHora')} />
                 <View style={{ flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' }}>
                   {HORAS_SUGERIDAS.map((h) => (
                     <Chip key={h} label={h} selected={hora === h} onPress={() => setHora(h)} />
@@ -324,7 +323,7 @@ export function FormularioEventoAgenda({
         ) : null}
 
         <Button
-          label={aGravar ? 'A guardar…' : editar ? 'Guardar' : 'Marcar evento'}
+          label={aGravar ? t('agendaForm.aGuardar') : editar ? t('agendaForm.guardar') : t('agendaForm.marcar')}
           concluido={visto.concluido}
           icon="check"
           onPress={() => void guardar()}

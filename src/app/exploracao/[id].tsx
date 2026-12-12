@@ -243,14 +243,13 @@ export default function ExploracaoDetalheScreen() {
             para arrumar o gado que ficou por atribuir. */}
         {semTerreno > 0 && terrenos.length > 0 ? (
           <Text variant="caption" color={colors.textMuted} style={{ marginTop: spacing.xs }}>
-            {semTerreno} {semTerreno === 1 ? 'animal ainda sem terreno' : 'animais ainda sem terreno'}
-            . Abra um terreno e use “Associar animais”.
+            {t('detExploracao.semTerrenoN', { n: semTerreno })}
           </Text>
         ) : null}
 
         {/* Animais */}
         <TituloSeccao
-          titulo={`Animais (${animais.length})`}
+          titulo={t('detExploracao.animaisN', { n: animais.length })}
           rotuloAdicionar={podeRegistarAnimais ? t('animais.registarAnimal') : undefined}
           onAdicionar={() =>
             router.push({ pathname: '/animal/novo', params: { exploracaoId: exploracao.id } })
@@ -276,7 +275,7 @@ export default function ExploracaoDetalheScreen() {
         )}
         {animais.length > 4 ? (
           <Button
-            label={`Ver todos os ${animais.length} animais`}
+            label={t('detExploracao.verTodosN', { n: animais.length })}
             variant="secondary"
             icon="cow"
             onPress={() => router.push('/animais')}

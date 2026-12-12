@@ -31,7 +31,7 @@ export function ExploracaoRow({
   return (
     <Card
       onPress={() => router.push(`/exploracao/${exploracao.id}`)}
-      accessibilityLabel={`${exploracao.nome}, ${nAnimais} animais`}
+      accessibilityLabel={t('exploracoes.nomeAnimais', { nome: exploracao.nome, n: nAnimais })}
       style={{ marginBottom: spacing.sm }}
       padded={false}>
       <View style={{ padding: spacing.md, gap: spacing.sm }}>
@@ -52,7 +52,7 @@ export function ExploracaoRow({
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
               <Icon name="map-marker" size={13} color={colors.textMuted} />
               <Text variant="caption" color={colors.textMuted} numberOfLines={1}>
-                {exploracao.localizacao ?? 'Sem localização'}
+                {exploracao.localizacao ?? t('exploracoes.semLocalizacao')}
               </Text>
             </View>
             {/* Quem a corre. É a pergunta que o supervisor faz ao olhar para

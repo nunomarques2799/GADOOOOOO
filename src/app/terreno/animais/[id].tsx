@@ -28,12 +28,14 @@ const PAGINA = 40;
 /** Os quatro grupos por que se pode filtrar. */
 type Grupo = 'todos' | 'neste' | 'sem' | 'outro';
 
-const ROTULOS: Record<Grupo, string> = {
-  todos: 'Todos',
-  neste: 'Neste terreno',
-  sem: 'Sem terreno',
-  outro: 'Noutro terreno',
-};
+// Função e não tabela: o t() lê-se no render, senão congela a língua do arranque.
+const rotuloGrupo = (g: Grupo): string =>
+  ({
+    todos: t('associar.todos'),
+    neste: t('associar.neste'),
+    sem: t('associar.sem'),
+    outro: t('associar.outro'),
+  })[g];
 
 /**
  * Associar / desassociar animais a um terreno. Tocar num animal coloca-o (ou
@@ -115,7 +117,7 @@ export default function AssociarAnimaisScreen() {
       await updateAnimal(animalId, { terrenoId: dentro ? undefined : terreno.id });
       // Sem aviso, a única prova de que ficou gravado era o visto — que aparece
       // logo, mesmo quando a gravação ainda não chegou ao servidor.
-      toast.sucesso(dentro ? `Tirado de ${terreno.nome}` : `Colocado em ${terreno.nome}`, rotulo);
+      toast.sucesso(dentro ? t('associar.tiradoDe', { nome: terreno.nome }) : t('associar.colocadoEm', { nome: terreno.nome }), rotulo);
     } catch (e) {
       toast.erro(t('comum.semGravar'), mensagemDeErro(e));
     }
@@ -158,7 +160,7 @@ export default function AssociarAnimaisScreen() {
                 .map((g) => (
                   <Chip
                     key={g}
-                    label={`${ROTULOS[g]} (${contagem[g]})`}
+                    label={`${rotuloGrupo(g)} (${contagem[g]})`}
                     icon={
                       g === 'neste'
                         ? 'check-circle-outline'
@@ -194,7 +196,7 @@ export default function AssociarAnimaisScreen() {
               <Card>
                 <Text variant="body" color={colors.textSecondary}>
                   {procura.trim()
-                    ? `Nenhum animal corresponde a “${procura.trim()}”.`
+                    ? t('associar.nenhumCorresponde', { procura: procura.trim() })
                     : t('associar.grupoVazio')}
                 </Text>
               </Card>
@@ -279,7 +281,7 @@ function LinhaAnimal({
             </Text>
             <Text variant="secondary" color={colors.textSecondary} numberOfLines={1}>
               {animal.numeroIdentificacao ?? t('animais.semBrinco')} · {idadeExtenso(animal.dataNascimento)}
-              {noutro ? ` · em ${noutro}` : ''}
+              {noutro ? t('associar.emOutro', { nome: noutro }) : ''}
             </Text>
           </View>
           <View

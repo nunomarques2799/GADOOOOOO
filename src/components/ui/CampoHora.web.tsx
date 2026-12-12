@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { t } from '@/i18n';
 import { Platform, Pressable, TextInput, View } from 'react-native';
 
 import { mascaraHora, minutosDaHora } from '@/data/acessoTemporario';
@@ -24,7 +25,7 @@ export function CampoHora({
   onChangeText,
   placeholder = 'hh:mm',
   icon = 'clock-outline',
-  rotuloRelogio = 'Escolher a hora',
+  rotuloRelogio = t('campo.escolherAHora'),
 }: CampoHoraProps) {
   const naWeb = Platform.OS === 'web' && typeof document !== 'undefined';
   const inputRef = useRef<HTMLInputElement | null>(null);

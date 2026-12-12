@@ -13,14 +13,20 @@
  * vale o que estão a ver. Quem manda continua a ser o servidor.
  */
 
-/** Quanto tempo o acesso pode durar. Em horas, que é a unidade da coluna. */
-export const DURACOES_ACESSO: { horas: number; label: string }[] = [
-  { horas: 4, label: '4 horas' },
-  { horas: 12, label: '12 horas' },
-  { horas: 24, label: '1 dia' },
-  { horas: 72, label: '3 dias' },
-  { horas: 168, label: '1 semana' },
-  { horas: 720, label: '1 mês' },
+import { t } from '@/i18n';
+
+/**
+ * Quanto tempo o acesso pode durar. Em horas, que é a unidade da coluna.
+ * O `label` é um getter: o t() lê-se na hora, senão a tabela congelava a
+ * língua do arranque.
+ */
+export const DURACOES_ACESSO: { horas: number; readonly label: string }[] = [
+  { horas: 4, get label() { return t('acesso.4horas'); } },
+  { horas: 12, get label() { return t('acesso.12horas'); } },
+  { horas: 24, get label() { return t('acesso.1dia'); } },
+  { horas: 72, get label() { return t('acesso.3dias'); } },
+  { horas: 168, get label() { return t('acesso.1semana'); } },
+  { horas: 720, get label() { return t('acesso.1mes'); } },
 ];
 
 /** A duração oferecida por omissão a um veterinário: a visita de um dia. */
@@ -68,13 +74,13 @@ export function faltaParaExpirar(expiraEm?: string, agora: Date = new Date()): s
   if (Number.isNaN(ms)) return null;
 
   const minutos = Math.round(ms / 60_000);
-  if (minutos < 60) return minutos === 1 ? 'falta 1 minuto' : `faltam ${minutos} minutos`;
+  if (minutos < 60) return t('acesso.faltamMinutos', { n: minutos });
 
   const horas = Math.round(ms / 3600_000);
-  if (horas < 48) return horas === 1 ? 'falta 1 hora' : `faltam ${horas} horas`;
+  if (horas < 48) return t('acesso.faltamHoras', { n: horas });
 
   const dias = Math.round(ms / 86_400_000);
-  return `faltam ${dias} dias`;
+  return t('acesso.faltamDias', { n: dias });
 }
 
 /**
@@ -88,18 +94,18 @@ export function rotuloPrazo(
   formatarData: (iso: string) => string,
   agora: Date = new Date(),
 ): string {
-  if (!expiraEm) return 'Sem prazo';
-  if (acessoTerminou(expiraEm, agora)) return `Acesso terminado a ${formatarData(expiraEm)}`;
-  return `Acesso até ${formatarData(expiraEm)} (${faltaParaExpirar(expiraEm, agora)})`;
+  if (!expiraEm) return t('acesso.semPrazo');
+  if (acessoTerminou(expiraEm, agora)) return t('acesso.terminadoA', { data: formatarData(expiraEm) });
+  return t('acesso.ateComFalta', { data: formatarData(expiraEm), falta: faltaParaExpirar(expiraEm, agora) ?? '' });
 }
 
 /** O rótulo de uma duração em horas ("4 horas", "3 dias"), para as confirmações. */
 export function rotuloDuracao(horas: number): string {
   const conhecida = DURACOES_ACESSO.find((d) => d.horas === horas);
   if (conhecida) return conhecida.label;
-  if (horas < 24) return horas === 1 ? '1 hora' : `${horas} horas`;
+  if (horas < 24) return t('acesso.nHoras', { n: horas });
   const dias = Math.round(horas / 24);
-  return dias === 1 ? '1 dia' : `${dias} dias`;
+  return t('acesso.nDias', { n: dias });
 }
 
 /* ==================================================================
@@ -142,23 +148,18 @@ export function perguntaDePrazo(
 ): PerguntaDePrazo {
   if (horas === null) {
     return {
-      titulo: 'Tirar o prazo',
-      mensagem:
-        `${quem.nome} passa a ter acesso SEM PRAZO a esta exploração: fica com ela até `
-        + 'alguém o remover da equipa à mão. Um veterinário convidado para uma visita não '
-        + 'costuma precisar disto.',
-      rotuloConfirmar: 'Tirar o prazo',
+      titulo: t('acesso.tirarPrazo'),
+      mensagem: t('acesso.tirarPrazoMensagem', { nome: quem.nome }),
+      rotuloConfirmar: t('acesso.tirarPrazo'),
       destrutivo: false,
     };
   }
 
   if (horas <= 0) {
     return {
-      titulo: 'Terminar o acesso agora',
-      mensagem:
-        `${quem.nome} deixa de ver esta exploração já. O que ele tiver por gravar `
-        + 'perde-se. A conta dele fica, e pode voltar a dar-lhe acesso quando quiser.',
-      rotuloConfirmar: 'Terminar já',
+      titulo: t('acesso.terminarAgora'),
+      mensagem: t('acesso.terminarAgoraMensagem', { nome: quem.nome }),
+      rotuloConfirmar: t('acesso.terminarJa'),
       destrutivo: true,
     };
   }
@@ -171,16 +172,14 @@ export function perguntaDePrazo(
     && new Date(quem.expiraEm).getTime() > fim.getTime();
 
   return {
-    titulo: terminou ? 'Reabrir o acesso' : 'Mudar o tempo de acesso',
+    titulo: terminou ? t('acesso.reabrirTitulo') : t('acesso.mudarTitulo'),
     mensagem:
-      `${quem.nome} fica com ${rotuloDuracao(horas)} de acesso a contar de agora. `
-      + `Passa a terminar a ${formatarData(fim.toISOString())}.`
+      t('acesso.mudarMensagem', { nome: quem.nome, duracao: rotuloDuracao(horas), fim: formatarData(fim.toISOString()) })
       // O aviso que impede o engano de encurtar sem dar por isso.
       + (encurta
-        ? `\n\nATENÇÃO: neste momento ele tem acesso até ${formatarData(quem.expiraEm as string)}. `
-          + 'Isto ENCURTA-LHE o acesso, não o prolonga.'
+        ? t('acesso.avisoEncurta', { data: formatarData(quem.expiraEm as string) })
         : ''),
-    rotuloConfirmar: terminou ? 'Reabrir' : 'Confirmar',
+    rotuloConfirmar: terminou ? t('acesso.reabrir') : t('acesso.confirmar'),
     destrutivo: encurta,
   };
 }
@@ -262,12 +261,12 @@ export function problemaComFim(
   hora: string,
   agora: Date = new Date(),
 ): string | null {
-  if (!dataIso) return 'Escreva o dia em que o acesso termina (dd/mm/aaaa).';
-  if (minutosDaHora(hora) === null) return 'Escreva a hora como 18:00.';
+  if (!dataIso) return t('acesso.escrevaDia');
+  if (minutosDaHora(hora) === null) return t('acesso.escrevaHora');
   const fim = combinarDataHora(dataIso, hora);
-  if (!fim) return 'Não foi possível ler o dia e a hora.';
+  if (!fim) return t('acesso.naoLeu');
   if (new Date(fim).getTime() <= agora.getTime()) {
-    return 'Esse momento já passou. Escolha um dia e uma hora à frente.';
+    return t('acesso.jaPassou');
   }
   return null;
 }

@@ -94,7 +94,7 @@ export function SeletorOpcao({
         <Pressable
           onPress={() => setAberto(true)}
           accessibilityRole="button"
-          accessibilityLabel={valor ? `${titulo}: ${valor}` : `Escolher ${titulo.toLowerCase()}`}
+          accessibilityLabel={valor ? `${titulo}: ${valor}` : t('campo.escolherOpcao', { titulo: titulo.toLowerCase() })}
           style={({ pressed }) => [
             {
               flex: 1,
@@ -124,7 +124,7 @@ export function SeletorOpcao({
             onPress={() => onEscolher(undefined)}
             hitSlop={10}
             accessibilityRole="button"
-            accessibilityLabel={`Limpar ${titulo.toLowerCase()}`}
+            accessibilityLabel={t('campo.limparOpcao', { titulo: titulo.toLowerCase() })}
             style={({ pressed }) => [
               { alignSelf: 'stretch', justifyContent: 'center', paddingHorizontal: spacing.md },
               pressed && { opacity: 0.6 },

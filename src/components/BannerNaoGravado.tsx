@@ -44,8 +44,7 @@ export function BannerNaoGravado() {
         <Icon name="alert-circle-outline" size="lg" color={colors.danger} />
         <View style={{ flex: 1 }}>
           <Text variant="bodyStrong">
-            {falhadas.length} alteraç{varias ? 'ões' : 'ão'} não ficou
-            {varias ? 'ram' : ''} gravada{varias ? 's' : ''}
+            {t('banner.naoGravadasN', { n: falhadas.length })}
           </Text>
           <Text variant="secondary" color={colors.textSecondary}>
             {conflitos === falhadas.length

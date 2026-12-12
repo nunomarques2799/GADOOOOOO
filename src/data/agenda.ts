@@ -15,6 +15,7 @@
 
 import { minutosDaHora } from './acessoTemporario';
 import { chaveDia } from './calendario';
+import { t } from '@/i18n';
 
 export type EventoAgenda = {
   id: string;
@@ -61,14 +62,14 @@ export function problemaComEvento(
   dia: string | null,
   hora: string,
 ): string | null {
-  if (!titulo.trim()) return 'Escreva o que é: "Feira", "Entrega da ração", o que for.';
-  if (titulo.trim().length > 120) return 'O título é demasiado comprido. Ponha o resto na descrição.';
-  if (!dia) return 'Escreva o dia (dd/mm/aaaa).';
+  if (!titulo.trim()) return t('agenda.erroTitulo');
+  if (titulo.trim().length > 120) return t('agenda.erroTituloLongo');
+  if (!dia) return t('agenda.erroDia');
   // A hora é opcional; escrita, tem de se perceber. Uma hora meio escrita
   // ("18:") gravada em silêncio dava um evento marcado para hora nenhuma, que o
   // calendário mostrava como se hora tivesse.
   if (hora.trim() && minutosDaHora(hora) === null) {
-    return 'Escreva a hora como 09:00, ou deixe em branco.';
+    return t('agenda.erroHora');
   }
   return null;
 }
@@ -103,11 +104,11 @@ export function agruparEventosPorDia(eventos: EventoAgenda[]): Map<string, Event
  * uma data completa obrigava cada sítio a adivinhar qual das duas recebeu.
  */
 export function rotuloDoDia(dia: string, hoje: Date = new Date()): string {
-  if (dia === chaveDia(hoje)) return 'Hoje';
+  if (dia === chaveDia(hoje)) return t('agenda.hoje');
   const amanha = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 1);
-  if (dia === chaveDia(amanha)) return 'Amanhã';
+  if (dia === chaveDia(amanha)) return t('agenda.amanha');
   const ontem = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - 1);
-  if (dia === chaveDia(ontem)) return 'Ontem';
+  if (dia === chaveDia(ontem)) return t('agenda.ontem');
   return '';
 }
 

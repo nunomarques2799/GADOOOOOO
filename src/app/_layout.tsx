@@ -31,7 +31,7 @@ import { GadoProvider } from '@/data/store';
 import { ToastsProvider } from '@/data/toasts';
 import { supabaseConfigurado } from '@/data/supabase';
 import { useDesktop } from '@/hooks/useDesktop';
-import { arrancarIdioma } from '@/i18n';
+import { arrancarIdioma, t } from '@/i18n';
 import { colors, layout } from '@/theme';
 import { arrancarTema, temaEscuro } from '@/theme/preferencia';
 
@@ -180,7 +180,7 @@ function AppRouter({ children }: { children: ReactNode }) {
   if (aCarregar)
     return (
       <ColunaEstreita>
-        <EcraACarregar mensagem="A carregar as suas explorações…" />
+        <EcraACarregar mensagem={t('arranque.aCarregar')} />
       </ColunaEstreita>
     );
   if (isSuperadmin) return <>{children}</>;

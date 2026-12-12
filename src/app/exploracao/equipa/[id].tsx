@@ -161,7 +161,7 @@ export default function EquipaExploracaoScreen() {
       setMembros(ms);
       setConvites(cs);
     } catch (e: unknown) {
-      setErro((e as Error).message ?? 'Erro ao carregar.');
+      setErro((e as Error).message ?? t('equipaExpl.erroCarregar'));
     } finally {
       setACarregar(false);
     }
@@ -182,7 +182,7 @@ export default function EquipaExploracaoScreen() {
       const problema = problemaComFim(parseDataPt(diaFim, { permitirFuturo: true }), horaFim);
       if (problema) {
         setErro(problema);
-        toast.erro('Código não criado', problema);
+        toast.erro(t('equipaExpl.codigoNaoCriado'), problema);
         return;
       }
     }
@@ -196,18 +196,18 @@ export default function EquipaExploracaoScreen() {
     setAGerar(false);
     if (r.erro) {
       setErro(r.erro);
-      toast.erro('Código não criado', r.erro);
+      toast.erro(t('equipaExpl.codigoNaoCriado'), r.erro);
       return;
     }
     if (r.codigo) {
       setCodigoNovo({ codigo: r.codigo, acessoHoras: horas, acessoAte: ate });
       setDescricao('');
       const prazo = ate
-        ? ` · até ${formatDataHora(ate)}`
+        ? t('equipaExpl.ateData', { data: formatDataHora(ate) })
         : horas
           ? ` · ${rotuloDuracao(horas)}`
           : '';
-      toast.sucesso('Código criado', `${r.codigo} · ${legendaRole(rolePedido, souSupervisor)}${prazo}`);
+      toast.sucesso(t('equipaExpl.codigoCriado'), `${r.codigo} · ${legendaRole(rolePedido, souSupervisor)}${prazo}`);
       await carregar();
     }
   }
@@ -217,7 +217,7 @@ export default function EquipaExploracaoScreen() {
     const e = await definirPrazoDeAcesso(membro.id, horas);
     if (e) {
       setErro(e);
-      toast.erro('O tempo de acesso não mudou', e);
+      toast.erro(t('equipaExpl.tempoNaoMudou'), e);
       return;
     }
     toast.sucesso(comoSeChama, membro.nome);
@@ -245,17 +245,17 @@ export default function EquipaExploracaoScreen() {
     const problema = problemaComFim(parseDataPt(diaFim, { permitirFuturo: true }), horaFim);
     if (problema) {
       setErro(problema);
-      toast.erro('A hora não foi marcada', problema);
+      toast.erro(t('equipaExpl.horaNaoMarcada'), problema);
       return;
     }
     const e = await definirFimDeAcesso(membro.id, fimEscolhido);
     if (e) {
       setErro(e);
-      toast.erro('O tempo de acesso não mudou', e);
+      toast.erro(t('equipaExpl.tempoNaoMudou'), e);
       return;
     }
     setAMarcar(undefined);
-    toast.sucesso('Acesso marcado', `${membro.nome} · até ${formatDataHora(fimEscolhido as string)}`);
+    toast.sucesso(t('equipaExpl.acessoMarcado'), t('equipaExpl.nomeAte', { nome: membro.nome, data: formatDataHora(fimEscolhido as string) }));
     await carregar();
   }
 
@@ -270,16 +270,16 @@ export default function EquipaExploracaoScreen() {
         // o código estava na área de transferência quando não estava — e quem
         // fosse colá-lo à mensagem colava outra coisa qualquer.
         setCopiado(codigo);
-        toast.sucesso('Código copiado', codigo);
+        toast.sucesso(t('equipaExpl.codigoCopiado'), codigo);
       } catch {
         // O browser pode recusar a área de transferência (sem HTTPS, sem foco).
         // O código continua à vista no ecrã — é só dizer que não foi copiado.
         setCopiado(null);
-        toast.erro('Não foi possível copiar', 'Escreva o código à mão.');
+        toast.erro(t('equipaExpl.naoCopiou'), t('equipaExpl.escrevaAMao'));
       }
       return;
     }
-    Alert.alert('Código', codigo, [{ text: 'OK' }]);
+    Alert.alert(t('equipaExpl.codigo'), codigo, [{ text: 'OK' }]);
   }
 
   /**
@@ -301,18 +301,17 @@ export default function EquipaExploracaoScreen() {
       const e = await removerMembro(membro.id);
       if (e) {
         setErro(e);
-        toast.erro(`${membro.nome} não foi removido`, e);
+        toast.erro(t('equipaExpl.naoRemovido', { nome: membro.nome }), e);
         return;
       }
-      toast.sucesso('Removido da equipa', membro.nome);
+      toast.sucesso(t('equipaExpl.removido'), membro.nome);
       await carregar();
     };
     confirmar(
-      'Remover da equipa',
-      `${membro.nome} deixa de ver esta exploração já. As permissões que lhe ajustou perdem-se, e para voltar precisa de um código novo. `
-        + 'A passagem dele por aqui fica no histórico da equipa, e o que ele registou não se apaga.',
+      t('equipaExpl.removerTitulo'),
+      t('equipaExpl.removerMensagem', { nome: membro.nome }),
       () => void executar(),
-      { rotuloConfirmar: 'Remover', destrutivo: true },
+      { rotuloConfirmar: t('equipaExpl.remover'), destrutivo: true },
     );
   }
 
@@ -320,10 +319,10 @@ export default function EquipaExploracaoScreen() {
     const e = await removerConvite(codigo);
     if (e) {
       setErro(e);
-      toast.erro('Convite não apagado', e);
+      toast.erro(t('equipaExpl.conviteNaoApagado'), e);
       return;
     }
-    toast.sucesso('Convite apagado', codigo);
+    toast.sucesso(t('equipaExpl.conviteApagado'), codigo);
     await carregar();
   }
 
@@ -357,7 +356,7 @@ export default function EquipaExploracaoScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <Header title={`Equipa · ${exploracao.nome}`} actionIcon="refresh" onAction={carregar} />
+      <Header title={t('equipaExpl.titulo', { nome: exploracao.nome })} actionIcon="refresh" onAction={carregar} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl }}>
@@ -393,12 +392,12 @@ export default function EquipaExploracaoScreen() {
 
         {/* ---- Membros atuais ---- */}
         <Text variant="h3" style={{ marginTop: spacing.lg, marginBottom: spacing.sm }}>
-          Membros ({membros.length})
+          {t('equipaExpl.membrosN', { n: membros.length })}
         </Text>
         {aCarregar ? (
-          <Card><Text variant="body" color={colors.textSecondary}>A carregar…</Text></Card>
+          <Card><Text variant="body" color={colors.textSecondary}>{t('equipaExpl.aCarregar')}</Text></Card>
         ) : membros.length === 0 ? (
-          <Card><Text variant="body" color={colors.textSecondary}>Sem membros.</Text></Card>
+          <Card><Text variant="body" color={colors.textSecondary}>{t('equipaExpl.semMembros')}</Text></Card>
         ) : (
           <Card padded={false}>
             <View style={{ paddingHorizontal: spacing.md }}>
@@ -473,7 +472,7 @@ export default function EquipaExploracaoScreen() {
                           onPress={() => confirmarRemover(m)}
                           hitSlop={8}
                           accessibilityRole="button"
-                          accessibilityLabel={`Remover ${m.nome}`}>
+                          accessibilityLabel={t('equipaExpl.removerNome', { nome: m.nome })}>
                           <Icon name="close-circle-outline" size="md" color={colors.danger} />
                         </Pressable>
                       )}
@@ -496,12 +495,12 @@ export default function EquipaExploracaoScreen() {
                         {DURACOES_ACESSO.slice(0, 4).map((d) => (
                           <Chip
                             key={d.horas}
-                            label={terminou ? `Reabrir ${d.label}` : d.label}
+                            label={terminou ? t('equipaExpl.reabrirDuracao', { duracao: d.label }) : d.label}
                             onPress={() =>
                               pedirEMudarPrazo(
                                 m,
                                 d.horas,
-                                terminou ? 'Acesso reaberto' : 'Tempo de acesso alterado',
+                                terminou ? t('equipaExpl.acessoReaberto') : t('equipaExpl.tempoAlterado'),
                               )
                             }
                           />
@@ -524,12 +523,12 @@ export default function EquipaExploracaoScreen() {
                           <Chip
                             label={t('acesso.terminarJa')}
                             icon="clock-remove-outline"
-                            onPress={() => pedirEMudarPrazo(m, 0, 'Acesso terminado')}
+                            onPress={() => pedirEMudarPrazo(m, 0, t('equipaExpl.acessoTerminado'))}
                           />
                         ) : null}
                         {m.expiraEm ? null : (
                           <Text variant="caption" color={colors.textMuted} style={{ alignSelf: 'center' }}>
-                            sem prazo
+                            {t('equipaExpl.semPrazo')}
                           </Text>
                         )}
                       </View>
@@ -547,12 +546,12 @@ export default function EquipaExploracaoScreen() {
                           onChangeText={setDiaFim}
                           placeholder={t('agenda.exDia')}
                           permitirFuturo
-                          rotuloCalendario={`Dia em que o acesso de ${m.nome} termina`}
+                          rotuloCalendario={t('equipaExpl.diaTerminaDe', { nome: m.nome })}
                         />
                         <CampoHora
                           value={horaFim}
                           onChangeText={setHoraFim}
-                          rotuloRelogio={`Hora a que o acesso de ${m.nome} termina`}
+                          rotuloRelogio={t('equipaExpl.horaTerminaDe', { nome: m.nome })}
                         />
                         <View style={{ flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' }}>
                           {HORAS_SUGERIDAS.map((h) => (
@@ -568,7 +567,7 @@ export default function EquipaExploracaoScreen() {
                           variant="secondary"
                           color={fimEscolhido ? colors.primaryDark : colors.danger}>
                           {problemaComFim(parseDataPt(diaFim, { permitirFuturo: true }), horaFim)
-                            ?? `Termina a ${formatDataHora(fimEscolhido as string)}.`}
+                            ?? t('equipaExpl.terminaA', { data: formatDataHora(fimEscolhido as string) })}
                         </Text>
                         <Button
                           label={t('acesso.marcarEstaHora')}
@@ -598,12 +597,11 @@ export default function EquipaExploracaoScreen() {
 
         {/* ---- Gerar novo convite ---- */}
         <Text variant="h3" style={{ marginTop: spacing.xl, marginBottom: spacing.sm }}>
-          Convidar alguém
+          {t('equipaExpl.convidar')}
         </Text>
         <Card>
           <Text variant="secondary" color={colors.textSecondary} style={{ marginBottom: spacing.sm }}>
-            Escolha a função e gere um código para partilhar com o trabalhador ou veterinário.
-            Ao entrar com o código, fica automaticamente associado a esta exploração.
+            {t('equipaExpl.convidarAjuda')}
           </Text>
           <View style={{ flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' }}>
             {rolesOpcoes(souSupervisor).map((r) => (
@@ -631,11 +629,10 @@ export default function EquipaExploracaoScreen() {
           {comPrazo ? (
             <View style={{ marginTop: spacing.md }}>
               <Text variant="bodyStrong" style={{ marginBottom: 4 }}>
-                Até quando?
+                {t('equipaExpl.ateQuando')}
               </Text>
               <Text variant="secondary" color={colors.textSecondary} style={{ marginBottom: spacing.sm }}>
-                Passado o prazo, deixa de ver esta exploração. A conta dele fica, e pode
-                voltar a ser convidado.
+                {t('equipaExpl.ateQuandoAjuda')}
               </Text>
 
               <View style={{ flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' }}>
@@ -656,7 +653,7 @@ export default function EquipaExploracaoScreen() {
               {modoPrazo === 'duracao' ? (
                 <View style={{ marginTop: spacing.sm }}>
                   <Text variant="caption" color={colors.textMuted} style={{ marginBottom: spacing.xs }}>
-                    O tempo começa a contar quando ele usar o código, não agora.
+                    {t('equipaExpl.contaQuandoUsar')}
                   </Text>
                   <View style={{ flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' }}>
                     {DURACOES_ACESSO.map((d) => (
@@ -672,19 +669,19 @@ export default function EquipaExploracaoScreen() {
               ) : (
                 <View style={{ marginTop: spacing.sm, gap: spacing.sm }}>
                   <Text variant="caption" color={colors.textMuted}>
-                    O acesso termina nesta hora, tenha ele entrado quando tiver.
+                    {t('equipaExpl.terminaNestaHora')}
                   </Text>
                   <CampoData
                     value={diaFim}
                     onChangeText={setDiaFim}
                     placeholder={t('agenda.exDia')}
                     permitirFuturo
-                    rotuloCalendario="Escolher o dia em que o acesso termina"
+                    rotuloCalendario={t('equipaExpl.escolherDiaTermina')}
                   />
                   <CampoHora
                     value={horaFim}
                     onChangeText={setHoraFim}
-                    rotuloRelogio="Escolher a hora a que o acesso termina"
+                    rotuloRelogio={t('equipaExpl.escolherHoraTermina')}
                   />
                   <View style={{ flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' }}>
                     {HORAS_SUGERIDAS.map((h) => (
@@ -703,7 +700,7 @@ export default function EquipaExploracaoScreen() {
                     variant="secondary"
                     color={fimEscolhido ? colors.primaryDark : colors.danger}>
                     {problemaComFim(parseDataPt(diaFim, { permitirFuturo: true }), horaFim)
-                      ?? `Termina a ${formatDataHora(fimEscolhido as string)}.`}
+                      ?? t('equipaExpl.terminaA', { data: formatDataHora(fimEscolhido as string) })}
                   </Text>
                 </View>
               )}
@@ -728,18 +725,18 @@ export default function EquipaExploracaoScreen() {
               }}>
               <Text variant="caption" color={colors.textSecondary}>
                 {codigoNovo.acessoAte
-                  ? `Código (válido até ${formatDataHora(codigoNovo.acessoAte)})`
-                  : 'Código (válido 7 dias)'}
+                  ? t('equipaExpl.codigoValidoAte', { data: formatDataHora(codigoNovo.acessoAte) })
+                  : t('equipaExpl.codigoValido7')}
               </Text>
               <Text style={{ fontFamily: fontFamily.monoForte, fontSize: 32, letterSpacing: 3, color: colors.primaryDark, marginVertical: 4 }}>
                 {codigoNovo.codigo}
               </Text>
               <Text variant="secondary" color={colors.textSecondary} center style={{ marginBottom: spacing.sm }}>
                 {codigoNovo.acessoAte
-                  ? `Dá acesso até ${formatDataHora(codigoNovo.acessoAte)}, entre ele quando entrar.`
+                  ? t('equipaExpl.daAcessoAte', { data: formatDataHora(codigoNovo.acessoAte) })
                   : codigoNovo.acessoHoras
-                    ? `Dá acesso durante ${rotuloDuracao(codigoNovo.acessoHoras)} a contar de quando o usar.`
-                    : 'Dá acesso sem prazo, até ser removido da equipa.'}
+                    ? t('equipaExpl.daAcessoDurante', { duracao: rotuloDuracao(codigoNovo.acessoHoras) })
+                    : t('equipaExpl.daAcessoSemPrazo')}
               </Text>
               {/* Copiar é a única ação desta caixa que não deixa rasto nenhum:
                   o código já estava no ecrã antes e continua igual depois. Sem
@@ -755,7 +752,7 @@ export default function EquipaExploracaoScreen() {
                   }}>
                   <Icon name="check-circle" size="md" color={colors.success} />
                   <Text variant="bodyStrong" color={colors.success}>
-                    Código copiado
+                    {t('equipaExpl.codigoCopiado')}
                   </Text>
                 </View>
               ) : null}
@@ -763,7 +760,7 @@ export default function EquipaExploracaoScreen() {
                   dizer o que já aconteceu. Desativá-lo prendia quem tivesse
                   copiado e depois perdido a área de transferência noutra app. */}
               <Button
-                label={copiado === codigoNovo.codigo ? 'Copiar outra vez' : 'Copiar código'}
+                label={copiado === codigoNovo.codigo ? t('equipaExpl.copiarOutraVez') : t('equipaExpl.copiarCodigo')}
                 icon="content-copy"
                 variant="secondary"
                 fullWidth={false}
@@ -777,7 +774,7 @@ export default function EquipaExploracaoScreen() {
         {convitesAtivos.length > 0 ? (
           <>
             <Text variant="h3" style={{ marginTop: spacing.xl, marginBottom: spacing.sm }}>
-              Convites por usar ({convitesAtivos.length})
+              {t('equipaExpl.convitesPorUsar', { n: convitesAtivos.length })}
             </Text>
             <Card padded={false}>
               <View style={{ paddingHorizontal: spacing.md }}>
@@ -797,19 +794,19 @@ export default function EquipaExploracaoScreen() {
                       <Text variant="secondary" color={colors.textSecondary}>
                         {legendaRole(c.role, eDaSociedade)}
                         {c.acessoAte
-                          ? ` · acesso até ${formatDataHora(c.acessoAte)}`
+                          ? t('equipaExpl.acessoAte', { data: formatDataHora(c.acessoAte) })
                           : c.acessoHoras
-                            ? ` · ${rotuloDuracao(c.acessoHoras)} de acesso`
+                            ? t('equipaExpl.deAcesso', { duracao: rotuloDuracao(c.acessoHoras) })
                             : ''}
                         {c.expiraEm && !c.acessoAte
-                          ? ` · código expira ${formatDataCurta(c.expiraEm)}`
+                          ? t('equipaExpl.codigoExpira', { data: formatDataCurta(c.expiraEm) })
                           : ''}
                       </Text>
                       {copiado === c.codigo ? (
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
                           <Icon name="check-circle" size="xs" color={colors.success} />
                           <Text variant="caption" color={colors.success}>
-                            Código copiado
+                            {t('equipaExpl.codigoCopiado')}
                           </Text>
                         </View>
                       ) : null}
@@ -819,7 +816,7 @@ export default function EquipaExploracaoScreen() {
                     <Pressable
                       onPress={() => copiar(c.codigo)}
                       hitSlop={8}
-                      accessibilityLabel={copiado === c.codigo ? 'Copiar outra vez' : 'Copiar'}>
+                      accessibilityLabel={copiado === c.codigo ? t('equipaExpl.copiarOutraVez') : t('equipaExpl.copiar')}>
                       <Icon
                         name={copiado === c.codigo ? 'check-circle' : 'content-copy'}
                         size="md"

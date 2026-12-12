@@ -56,7 +56,7 @@ export default function GenealogiaScreen() {
         {ascendentes.length === 0 ? (
           <Card>
             <Text variant="body" color={colors.textSecondary}>
-              Ainda não há mãe nem pai registados para este animal.
+              {t('genealogia.semPais')}
             </Text>
             <Button
               label={t('genealogia.indicarPais')}
@@ -112,13 +112,12 @@ export default function GenealogiaScreen() {
 
         {/* Descendentes */}
         <Text variant="h3" style={{ marginTop: spacing.lg, marginBottom: spacing.xs }}>
-          Descendentes ({totalCrias})
+          {t('genealogia.descendentesN', { n: totalCrias })}
         </Text>
         {totalCrias === 0 ? (
           <Card>
             <Text variant="body" color={colors.textSecondary}>
-              Este animal ainda não tem crias registadas. Ao registar uma cria, indique-o como mãe ou pai para
-              aparecer aqui.
+              {t('genealogia.semCrias')}
             </Text>
           </Card>
         ) : (

@@ -46,7 +46,7 @@ export function CampoData({
   placeholder,
   icon = 'calendar-edit',
   permitirFuturo = false,
-  rotuloCalendario = 'Escolher no calendário',
+  rotuloCalendario = t('campo.escolherNoCalendario'),
 }: CampoDataProps) {
   const [aberto, setAberto] = useState(false);
 
@@ -124,7 +124,7 @@ export function CampoData({
                 shadow.lg,
               ]}>
               <Text variant="h3" style={{ marginBottom: spacing.sm }}>
-                Escolher data
+                {t('campo.escolherData')}
               </Text>
               <DateTimePicker
                 value={semente}
