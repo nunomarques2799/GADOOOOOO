@@ -648,8 +648,7 @@ export function FormularioAnimal({
             icon="numeric"
           />
           <Text variant="caption" color={colors.textMuted} style={{ marginTop: 4 }}>
-            O número por que o animal é conhecido na exploração. Anda a par do
-            brinco, não em vez dele.
+            {t('formAnimal.numeroAjuda')}
           </Text>
         </Field>
 
@@ -863,7 +862,7 @@ function SeletorProgenitor({
             onPress={() => onSelecionar(undefined)}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel={`Limpar ${label}`}>
+            accessibilityLabel={t('formAnimal.limparCampo', { campo: label })}>
             <Text variant="bodyStrong" color={colors.danger}>
               {t('comum.limpar')}
             </Text>

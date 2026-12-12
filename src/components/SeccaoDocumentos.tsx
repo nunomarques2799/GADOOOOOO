@@ -93,11 +93,11 @@ export function SeccaoDocumentos({ api }: { api: UseDocumentos }) {
           marginLeft: spacing.xs,
         }}>
         <Text variant="label" color={colors.textSecondary} style={{ flex: 1 }}>
-          OS SEUS DOCUMENTOS
+          {t('docs.osSeus')}
         </Text>
         {api.aCarregar ? (
           <Text variant="caption" color={colors.textMuted}>
-            a carregar…
+            {t('docs.aCarregarMin')}
           </Text>
         ) : null}
       </View>
@@ -107,8 +107,7 @@ export function SeccaoDocumentos({ api }: { api: UseDocumentos }) {
           <View style={{ flexDirection: 'row', gap: spacing.xs }}>
             <Icon name="alert-circle-outline" size="md" color={colors.danger} />
             <Text variant="secondary" color={colors.textSecondary} style={{ flex: 1 }}>
-              Não foi possível ir buscar os documentos. Está a ver o que ficou guardado da
-              última vez. ({api.erro})
+              {t('docs.naoBuscou', { erro: api.erro ?? '' })}
             </Text>
           </View>
         </Card>

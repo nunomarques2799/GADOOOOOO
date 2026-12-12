@@ -222,7 +222,7 @@ export function FormularioTerreno({
 
         <Text variant="label" style={{ marginTop: spacing.sm, marginBottom: spacing.xs }}>
           {t('formTerreno.localizacaoNoMapa')}{' '}
-          <Text variant="caption" color={colors.textMuted}>opcional, para direções e meteorologia</Text>
+          <Text variant="caption" color={colors.textMuted}>{t('formTerreno.opcionalMapa')}</Text>
         </Text>
         <MapaLocalizacao
           latitude={latNum}
@@ -245,7 +245,7 @@ export function FormularioTerreno({
           <Icon name={temCoords ? 'map-marker-check' : 'map-marker-question'} size="sm" color={temCoords ? colors.primary : colors.textMuted} />
           <Text variant="secondary" color={colors.textSecondary} style={{ flex: 1 }}>
             {temCoords
-              ? `Marcado: ${latNum!.toFixed(5)}, ${lngNum!.toFixed(5)}`
+              ? t('formTerreno.marcadoEm', { lat: latNum!.toFixed(5), lng: lngNum!.toFixed(5) })
               : t('formTerreno.toqueNoMapa')}
           </Text>
           {temCoords ? (
@@ -261,7 +261,7 @@ export function FormularioTerreno({
           accessibilityRole="button"
           style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: spacing.sm }}>
           <Icon name={manual ? 'chevron-up' : 'chevron-down'} size="sm" color={colors.textSecondary} />
-          <Text variant="secondary" color={colors.textSecondary}>Introduzir coordenadas manualmente</Text>
+          <Text variant="secondary" color={colors.textSecondary}>{t('formTerreno.coordenadasManual')}</Text>
         </Pressable>
 
         {manual ? (

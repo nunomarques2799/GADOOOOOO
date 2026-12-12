@@ -243,7 +243,7 @@ function CartaoDocumento({
         <Pressable
           onPress={onAbrir}
           accessibilityRole="button"
-          accessibilityLabel={`Abrir ${documento.titulo}`}
+          accessibilityLabel={t('gaveta.abrirNome', { titulo: documento.titulo })}
           style={({ pressed }) => [
             {
               flex: 1,
@@ -306,7 +306,7 @@ function CartaoDocumento({
           onPress={onEditar}
           hitSlop={spacing.xs}
           accessibilityRole="button"
-          accessibilityLabel={`Alterar ${documento.titulo}`}
+          accessibilityLabel={t('gaveta.alterarNome', { titulo: documento.titulo })}
           style={({ pressed }) => [
             { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
             pressed && { opacity: 0.6 },
@@ -318,7 +318,7 @@ function CartaoDocumento({
           onPress={onEliminar}
           hitSlop={spacing.xs}
           accessibilityRole="button"
-          accessibilityLabel={`Eliminar ${documento.titulo}`}
+          accessibilityLabel={t('gaveta.eliminarNome', { titulo: documento.titulo })}
           style={({ pressed }) => [
             { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
             pressed && { opacity: 0.6 },
@@ -429,7 +429,7 @@ function FolhaEditarDocumento({
         }}>
         <View>
           <Text variant="label" style={{ marginBottom: spacing.xs }}>
-            O que é
+            {t('gaveta.oQueE')}
           </Text>
           <TextField
             value={titulo}
@@ -478,7 +478,7 @@ function FolhaEditarDocumento({
         />
 
         <Text variant="caption" color={colors.textMuted} center>
-          A imagem em si não se troca. Para isso, apague este documento e guarde outro.
+          {t('gaveta.imagemNaoTroca')}
         </Text>
       </ScrollView>
     </Folha>

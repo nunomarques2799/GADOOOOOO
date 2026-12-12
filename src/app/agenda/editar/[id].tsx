@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { FormularioEventoAgenda } from '@/components/FormularioEventoAgenda';
 import { EmptyState, Header } from '@/components/ui';
 import { useAgenda } from '@/data/useAgenda';
+import { t } from '@/i18n';
 import { colors } from '@/theme';
 
 /** Ver e alterar um evento já marcado. O formulário é o mesmo do "novo". */
@@ -19,11 +20,11 @@ export default function EditarEventoAgendaScreen() {
         <Header title="Evento" />
         <EmptyState
           icon="calendar-remove-outline"
-          title={aCarregar ? 'A carregar…' : 'Evento não encontrado'}
+          title={aCarregar ? t('agendaEditar.aCarregar') : t('agendaEditar.naoEncontrado')}
           message={
             aCarregar
-              ? 'A ir buscar o calendário.'
-              : 'Este evento já não existe. Pode ter sido apagado por quem o marcou.'
+              ? t('agendaEditar.aBuscar')
+              : t('agendaEditar.jaNaoExiste')
           }
         />
       </View>

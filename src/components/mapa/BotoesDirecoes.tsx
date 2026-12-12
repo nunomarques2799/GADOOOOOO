@@ -1,6 +1,7 @@
 import { Linking, Platform, View } from 'react-native';
 
 import { Button } from '@/components/ui';
+import { t } from '@/i18n';
 import { spacing } from '@/theme';
 
 /**
@@ -42,7 +43,7 @@ export function BotoesDirecoes({
       />
       {Platform.OS === 'ios' ? (
         <Button
-          label="Mapas (Apple)"
+          label={t('mapa.mapasApple')}
           icon="map-outline"
           variant="secondary"
           onPress={() => abrir(`https://maps.apple.com/?daddr=${ll}&q=${rotulo}`)}

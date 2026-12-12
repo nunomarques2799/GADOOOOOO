@@ -132,7 +132,7 @@ export default function HistoricoEquipaScreen() {
   }, [carregar]);
 
   const nomeExploracao = useCallback(
-    (id: string) => minhas.find((e) => e.id === id)?.nome ?? 'Exploração',
+    (id: string) => minhas.find((e) => e.id === id)?.nome ?? t('histEquipa.exploracao'),
     [minhas],
   );
 
@@ -169,8 +169,7 @@ export default function HistoricoEquipaScreen() {
         }}>
         <View style={coluna}>
           <Text variant="body" color={colors.textSecondary}>
-            Quem já teve acesso às suas explorações e já não tem: os veterinários
-            cujo prazo acabou e as pessoas que saíram da equipa.
+            {t('histEquipa.ajuda')}
           </Text>
 
           {erro ? (
@@ -179,7 +178,7 @@ export default function HistoricoEquipaScreen() {
                 <Icon name="alert-circle-outline" size="lg" color={colors.danger} />
                 <View style={{ flex: 1 }}>
                   <Text variant="bodyStrong" color={colors.danger}>
-                    Não foi possível carregar o histórico
+                    {t('histEquipa.naoCarregou')}
                   </Text>
                   <Text variant="secondary" color={colors.textSecondary}>
                     {erro}
@@ -205,9 +204,7 @@ export default function HistoricoEquipaScreen() {
                     tone="warning"
                     icon="clock-alert-outline"
                     label={
-                      conta.expirados === 1
-                        ? '1 com o prazo acabado'
-                        : `${conta.expirados} com o prazo acabado`
+                      t('histEquipa.expiradosN', { n: conta.expirados })
                     }
                   />
                 ) : null}
@@ -215,7 +212,7 @@ export default function HistoricoEquipaScreen() {
                   <Badge
                     tone="neutral"
                     icon="account-off-outline"
-                    label={conta.saidos === 1 ? '1 saiu da equipa' : `${conta.saidos} saíram da equipa`}
+                    label={t('histEquipa.saidosN', { n: conta.saidos })}
                   />
                 ) : null}
               </View>
@@ -231,7 +228,7 @@ export default function HistoricoEquipaScreen() {
           ) : aCarregar && entradas.length === 0 ? (
             <Card>
               <Text variant="body" color={colors.textSecondary}>
-                A carregar o histórico…
+                {t('histEquipa.aCarregar')}
               </Text>
             </Card>
           ) : entradas.length === 0 ? (
@@ -262,8 +259,7 @@ export default function HistoricoEquipaScreen() {
 
           {entradas.length > 0 ? (
             <Text variant="caption" color={colors.textMuted} style={{ textAlign: 'center' }}>
-              O que cada um chegou a alterar continua no registo de alterações,
-              mesmo depois de sair.
+              {t('histEquipa.rodape')}
             </Text>
           ) : null}
         </View>
@@ -327,8 +323,8 @@ function Linha({
             de volta gera um código novo por nada. */}
         <Text variant="caption" color={colors.textMuted} style={{ marginTop: 2 }}>
           {entrada.tipo === 'expirado'
-            ? 'Continua na equipa. Toque para lhe dar mais tempo.'
-            : 'Já não está na equipa. Para voltar precisa de um código novo.'}
+            ? t('histEquipa.continua')
+            : t('histEquipa.jaNao')}
         </Text>
       </View>
       {entrada.tipo === 'expirado' ? (
